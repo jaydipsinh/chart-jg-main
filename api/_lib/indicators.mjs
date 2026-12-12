@@ -72,7 +72,7 @@ function calcAdx(highs, lows, closes, period = 14) {
   return adxArr[adxArr.length - 1];
 }
 
-export function computeTechnicalProfile(candles, meta, liveSpot = null) {
+export function computeTechnicalProfile(candles, meta, liveSpot = null, priceSource = 'yahoo_live') {
   const foEligible = Boolean(meta?.fo_eligible);
   const lotSize = meta?.lot_size || null;
 
@@ -288,6 +288,6 @@ export function computeTechnicalProfile(candles, meta, liveSpot = null) {
     oi_signal: oiSignal,
     technical_score: techScore,
     technical_reasons: reasons.length ? reasons : ['Consolidating near moving averages'],
-    price_source: 'yahoo_live',
+    price_source: priceSource || 'yahoo_live',
   };
 }

@@ -23,6 +23,23 @@ export const getApiBaseUrl = (): string => {
   return import.meta.env.VITE_API_URL || '/api';
 };
 
+export type DataProvider = 'angel_one' | 'yfinance';
+
+export const getPreferredProvider = (): DataProvider => {
+  if (typeof window !== 'undefined') {
+    const p = localStorage.getItem('PREFERRED_DATA_PROVIDER');
+    if (p === 'angel_one' || p === 'yfinance') return p;
+  }
+  return 'angel_one';
+};
+
+export const setPreferredProvider = (provider: DataProvider) => {
+  if (typeof window !== 'undefined') {
+    localStorage.setItem('PREFERRED_DATA_PROVIDER', provider);
+    window.dispatchEvent(new CustomEvent('data-provider-changed', { detail: provider }));
+  }
+};
+
 export const api = axios.create({
   baseURL: getApiBaseUrl(),
   timeout: 25000,
@@ -31,8 +48,28 @@ export const api = axios.create({
 
 api.interceptors.request.use((config) => {
   config.baseURL = getApiBaseUrl();
+  const provider = getPreferredProvider();
+  config.params = { provider, ...(config.params || {}) };
+  config.headers['X-Data-Provider'] = provider;
+  if (typeof window !== 'undefined') {
+    const ak = localStorage.getItem('ANGEL_API_KEY') || '';
+    const cid = localStorage.getItem('ANGEL_CLIENT_ID') || '';
+    const pwd = localStorage.getItem('ANGEL_PASSWORD') || '';
+    const totp = localStorage.getItem('ANGEL_TOTP_SECRET') || '';
+    if (ak && cid && pwd && totp) {
+      config.headers['X-Angel-Api-Key'] = ak;
+      config.headers['X-Angel-Client-Id'] = cid;
+      config.headers['X-Angel-Password'] = pwd;
+      config.headers['X-Angel-Totp-Secret'] = totp;
+    }
+  }
   return config;
 });
+
+export async function testAngelOneConnection(): Promise<{ ok: boolean; message: string }> {
+  const { data } = await api.post('/angel/test');
+  return data;
+}
 
 export const serializeSortStack = (sorts: SortCriterion[]): string =>
   sorts.map((s) => `${s.field}:${s.dir}`).join(',');

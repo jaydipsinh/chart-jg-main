@@ -6,12 +6,15 @@ import { applyMultiSort, computePriorityScore, parseMultiSort } from './_lib/pri
 import {
   clearAllCaches,
   emptyFundamentalProfile,
+  fetchAngelOneLtp,
   fetchGoogleNewsRss,
   fetchMarketIndices,
   fetchStockEvents,
   fetchYahooChart,
   fetchYahooFundamental,
   getMarketSessionStatus,
+  resolveAngelCreds,
+  testAngelConnection,
 } from './_lib/feeds.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -99,7 +102,7 @@ function matchesFilters(meta, { cap, sector, search }) {
   return true;
 }
 
-async function enrichRows(metas, { enrich, preset, withRssPerStock = false }) {
+async function enrichRows(metas, { enrich, preset, withRssPerStock = false, provider = 'yfinance', angelCreds = null }) {
   const session = getMarketSessionStatus(HOLIDAYS);
   const ttl = session.cache_ttl_sec;
   // Fetch general live NSE RSS headlines once to match against stocks fast
@@ -107,12 +110,15 @@ async function enrichRows(metas, { enrich, preset, withRssPerStock = false }) {
 
   return mapLimit(metas, 16, async (meta, idx) => {
     const allowDeepNet = idx < 35;
-    const [chart, fund] = await Promise.all([
+    const [chart, fund, angelLtp] = await Promise.all([
       enrich ? fetchYahooChart(meta.symbol, ttl) : Promise.resolve(null),
       enrich ? fetchYahooFundamental(meta.symbol, allowDeepNet) : Promise.resolve(emptyFundamentalProfile('skipped')),
+      enrich && provider === 'angel_one' && angelCreds ? fetchAngelOneLtp(meta.symbol, angelCreds) : Promise.resolve(null),
     ]);
 
-    const tech = computeTechnicalProfile(chart?.candles || [], meta, chart?.liveSpot || null);
+    const spotOverride = angelLtp?.price || chart?.liveSpot || null;
+    const srcLabel = angelLtp?.price ? 'angel_one' : 'yahoo_live';
+    const tech = computeTechnicalProfile(chart?.candles || [], meta, spotOverride, srcLabel);
 
     let ev;
     if (withRssPerStock || (enrich && idx < 10)) {
@@ -156,12 +162,14 @@ async function enrichRows(metas, { enrich, preset, withRssPerStock = false }) {
   });
 }
 
-async function handleStocksList(query) {
+async function handleStocksList(query, headers = {}) {
   const universeNorm = ['futures', 'fno', 'fo', '1'].includes(String(query.universe || 'futures').toLowerCase())
     ? 'futures'
     : 'all';
   const pillar = query.pillar || 'all';
   const preset = query.preset || 'balanced';
+  const provider = String(query.provider || headers['x-data-provider'] || 'yfinance').toLowerCase();
+  const angelCreds = resolveAngelCreds(headers);
   const cap = query.cap || 'ALL';
   const sector = query.sector || 'ALL';
   const signal = query.signal || 'ALL';
@@ -178,7 +186,7 @@ async function handleStocksList(query) {
   const start = (page - 1) * limit;
   const pageMetas = filteredMeta.slice(start, start + limit);
 
-  let rows = await enrichRows(pageMetas, { enrich, preset });
+  let rows = await enrichRows(pageMetas, { enrich, preset, provider, angelCreds });
 
   if (signal && signal.toUpperCase() !== 'ALL') {
     rows = rows.filter((r) => (r.signal || '').toUpperCase() === signal.toUpperCase());
@@ -209,20 +217,25 @@ async function handleStocksList(query) {
   };
 }
 
-async function handleStockDetail(symbol, query) {
+async function handleStockDetail(symbol, query, headers = {}) {
   const meta = getStockMeta(symbol);
   const preset = query.preset || 'balanced';
+  const provider = String(query.provider || headers['x-data-provider'] || 'yfinance').toLowerCase();
+  const angelCreds = resolveAngelCreds(headers);
   const session = getMarketSessionStatus(HOLIDAYS);
 
-  const [chart, fundamental, eventsNews, marketOverview] = await Promise.all([
+  const [chart, fundamental, eventsNews, marketOverview, angelLtp] = await Promise.all([
     fetchYahooChart(meta.symbol, session.cache_ttl_sec),
     fetchYahooFundamental(meta.symbol, true),
     fetchStockEvents(meta.symbol, meta.name, EVENTS_SEED, true),
     fetchMarketIndices(HOLIDAYS),
+    provider === 'angel_one' && angelCreds ? fetchAngelOneLtp(meta.symbol, angelCreds) : Promise.resolve(null),
   ]);
 
   const candles = chart?.candles || [];
-  const technical = computeTechnicalProfile(candles, meta, chart?.liveSpot || null);
+  const spotOverride = angelLtp?.price || chart?.liveSpot || null;
+  const srcLabel = angelLtp?.price ? 'angel_one' : 'yahoo_live';
+  const technical = computeTechnicalProfile(candles, meta, spotOverride, srcLabel);
   const priorityScore = computePriorityScore(
     technical.technical_score,
     fundamental.fundamental_score,
@@ -325,22 +338,28 @@ async function readJsonBody(req) {
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET,POST,DELETE,OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type,X-Data-Provider,X-Angel-Api-Key,X-Angel-Client-Id,X-Angel-Password,X-Angel-Totp-Secret');
   if (req.method === 'OPTIONS') return res.status(204).end();
 
   try {
     const parsedUrl = new URL(req.url || '/', 'http://localhost');
     const pathname = parsedUrl.pathname.replace(/\/+$/, '') || '/api';
     const query = Object.fromEntries(parsedUrl.searchParams.entries());
+    const angelCreds = resolveAngelCreds(req.headers);
 
     if (pathname === '/api/health' || pathname === '/api') {
       return res.status(200).json({
         status: 'ok',
         version: '4.0.0-vercel',
         universes: { futures: FUTURES_UNIVERSE.length, all: ALL_UNIVERSE.length },
-        angel_one_configured: Boolean(process.env.ANGEL_API_KEY && process.env.ANGEL_CLIENT_ID),
+        angel_one_configured: Boolean(angelCreds),
         session: getMarketSessionStatus(HOLIDAYS),
       });
+    }
+
+    if (pathname === '/api/angel/test' && req.method === 'POST') {
+      const result = await testAngelConnection(angelCreds);
+      return res.status(200).json(result);
     }
 
     if (pathname === '/api/market') {
@@ -348,13 +367,13 @@ export default async function handler(req, res) {
     }
 
     if (pathname === '/api/stocks') {
-      return res.status(200).json(await handleStocksList(query));
+      return res.status(200).json(await handleStocksList(query, req.headers));
     }
 
     if (pathname.startsWith('/api/stocks/')) {
       const sym = decodeURIComponent(pathname.slice('/api/stocks/'.length));
       if (!sym) return res.status(400).json({ detail: 'Symbol required' });
-      return res.status(200).json(await handleStockDetail(sym, query));
+      return res.status(200).json(await handleStockDetail(sym, query, req.headers));
     }
 
     if (pathname === '/api/events') {

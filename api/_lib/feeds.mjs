@@ -1,8 +1,139 @@
 /**
- * Live Yahoo Finance (v8 Chart + quoteSummary Fundamentals), Google News RSS, and NSE Session feeds.
+ * Live Yahoo Finance (v8 Chart + quoteSummary Fundamentals), Angel One SmartAPI, Google News RSS, and NSE Session feeds.
  */
+import crypto from 'node:crypto';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
+
+// NSE Cash Equity Tokens ported from legacy angel_one_service.py
+export const ANGEL_TOKEN_MAP = {
+  TATASTEEL: '3499', BEL: '383', RELIANCE: '2885', SBIN: '3045',
+  ICICIBANK: '4963', INFY: '1594', TCS: '11536', HDFCBANK: '1333',
+  NTPC: '11630', BANKBARODA: '4668', INOXWIND: '17963', TATAMOTORS: '3456',
+  BHARTIARTL: '10604', LT: '11483', HAL: '2303', VEDL: '3071',
+  COALINDIA: '20374', ONGC: '2475', POWERGRID: '14977', BPCL: '526',
+  IOC: '1624', MARUTI: '10999', SUNPHARMA: '3351', TITAN: '3506',
+  WIPRO: '3787', JSWSTEEL: '11723', ADANIENT: '25', ADANIPORTS: '15083',
+  CIPLA: '694', DRREDDY: '881', EICHERMOT: '910', HEROMOTOCO: '1348',
+  DIVISLAB: '10940', APOLLOHOSP: '157', HINDUNILVR: '1394', ITC: '1660',
+  KOTAKBANK: '1922', AXISBANK: '5900', ASIANPAINT: '236', HCLTECH: '7229',
+  ULTRACEMCO: '11532', BAJAJFINSV: '16675', BAJFINANCE: '317', NESTLEIND: '17963',
+  GRASIM: '1232', TATACONSUM: '3432', 'BAJAJ-AUTO': '16669', HINDALCO: '1363',
+  INDUSINDBK: '5258', SBILIFE: '21808', HDFCLIFE: '467',
+};
+
+function generateTotp(secret) {
+  if (!secret) return '';
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const clean = secret.toUpperCase().replace(/[^A-Z2-7]/g, '');
+  let bits = '';
+  for (const ch of clean) {
+    const val = alphabet.indexOf(ch);
+    if (val >= 0) bits += val.toString(2).padStart(5, '0');
+  }
+  const bytes = [];
+  for (let i = 0; i + 8 <= bits.length; i += 8) {
+    bytes.push(parseInt(bits.slice(i, i + 8), 2));
+  }
+  const key = Buffer.from(bytes);
+  const counter = Math.floor(Date.now() / 1000 / 30);
+  const buf = Buffer.alloc(8);
+  buf.writeBigUInt64BE(BigInt(counter));
+  const hmac = crypto.createHmac('sha1', key).update(buf).digest();
+  const offset = hmac[hmac.length - 1] & 0x0f;
+  const code =
+    ((hmac[offset] & 0x7f) << 24) |
+    ((hmac[offset + 1] & 0xff) << 16) |
+    ((hmac[offset + 2] & 0xff) << 8) |
+    (hmac[offset + 3] & 0xff);
+  return String(code % 1000000).padStart(6, '0');
+}
+
+const angelSessions = new Map();
+
+export function resolveAngelCreds(headers = {}) {
+  const apiKey = headers['x-angel-api-key'] || process.env.ANGEL_API_KEY || '';
+  const clientId = headers['x-angel-client-id'] || process.env.ANGEL_CLIENT_ID || '';
+  const password = headers['x-angel-password'] || process.env.ANGEL_PASSWORD || '';
+  const totpSecret = headers['x-angel-totp-secret'] || process.env.ANGEL_TOTP_SECRET || '';
+  if (!apiKey || !clientId || !password || !totpSecret) return null;
+  return { apiKey, clientId, password, totpSecret };
+}
+
+async function getAngelJwt(creds) {
+  if (!creds) return null;
+  const cacheKey = `${creds.clientId}:${creds.apiKey}`;
+  const hit = angelSessions.get(cacheKey);
+  if (hit && Date.now() < hit.expiry) return hit.jwt;
+
+  const totp = generateTotp(creds.totpSecret);
+  if (!totp) return null;
+  try {
+    const res = await fetchWithTimeout('https://apiconnect.angelbroking.com/rest/secure/angelbroking/user/v1/loginByPassword', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'X-UserType': 'USER',
+        'X-SourceID': 'WEB',
+        'X-ClientLocalIP': '127.0.0.1',
+        'X-ClientPublicIP': '127.0.0.1',
+        'X-MACAddress': '00:00:00:00:00:00',
+        'X-PrivateKey': creds.apiKey,
+      },
+      body: JSON.stringify({ clientcode: creds.clientId, password: creds.password, totp }),
+    }, 4500);
+    const body = await res.json();
+    if (res.ok && body?.status && body?.data?.jwtToken) {
+      angelSessions.set(cacheKey, { jwt: body.data.jwtToken, expiry: Date.now() + 20 * 3600 * 1000 });
+      return body.data.jwtToken;
+    }
+  } catch {
+    // fallback gracefully to Yahoo
+  }
+  return null;
+}
+
+export async function testAngelConnection(creds) {
+  if (!creds) return { ok: false, message: 'Angel One credentials not provided (API Key, Client ID, Password, TOTP Secret).' };
+  const jwt = await getAngelJwt(creds);
+  if (!jwt) return { ok: false, message: 'Angel One SmartAPI authentication failed — verify credentials & TOTP secret.' };
+  return { ok: true, message: `Angel One SmartAPI connected for client ${creds.clientId}` };
+}
+
+export async function fetchAngelOneLtp(symbol, creds) {
+  if (!creds) return null;
+  const sym = symbol.toUpperCase().replace('.NS', '');
+  const token = ANGEL_TOKEN_MAP[sym];
+  if (!token) return null;
+  const jwt = await getAngelJwt(creds);
+  if (!jwt) return null;
+  try {
+    const res = await fetchWithTimeout('https://apiconnect.angelbroking.com/rest/secure/angelbroking/order/v1/getLtpData', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${jwt}`,
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'X-UserType': 'USER',
+        'X-SourceID': 'WEB',
+        'X-ClientLocalIP': '127.0.0.1',
+        'X-ClientPublicIP': '127.0.0.1',
+        'X-MACAddress': '00:00:00:00:00:00',
+        'X-PrivateKey': creds.apiKey,
+      },
+      body: JSON.stringify({ exchange: 'NSE', tradingsymbol: `${sym}-EQ`, symboltoken: token }),
+    }, 3500);
+    const body = await res.json();
+    const ltp = Number(body?.data?.ltp || body?.data?.close || 0);
+    if (res.ok && body?.status && ltp > 0) {
+      return { price: ltp, source: 'angel_one' };
+    }
+  } catch {
+    // fallback gracefully to Yahoo
+  }
+  return null;
+}
 
 const POSITIVE_KW = [
   'order', 'contract', 'bagged', 'wins', 'won', 'surge', 'jump', 'profit',

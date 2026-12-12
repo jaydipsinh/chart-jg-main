@@ -40,7 +40,14 @@ import {
   WbSunny,
 } from '@mui/icons-material';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { fetchMarket, fetchStocksList, refreshBackendCache } from '../services/api';
+import {
+  fetchMarket,
+  fetchStocksList,
+  getPreferredProvider,
+  refreshBackendCache,
+  setPreferredProvider,
+  type DataProvider,
+} from '../services/api';
 import { useAppSelector } from '../store/hooks';
 import type { StockItem } from '../types/stock';
 
@@ -64,6 +71,23 @@ export const Layout: React.FC<LayoutProps> = ({ children, themeMode, onToggleThe
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [provider, setProvider] = useState<DataProvider>(() => getPreferredProvider());
+
+  React.useEffect(() => {
+    const onChange = (e: Event) => {
+      const detail = (e as CustomEvent<DataProvider>).detail;
+      if (detail) setProvider(detail);
+    };
+    window.addEventListener('data-provider-changed', onChange);
+    return () => window.removeEventListener('data-provider-changed', onChange);
+  }, []);
+
+  const handleToggleProvider = () => {
+    const next: DataProvider = provider === 'angel_one' ? 'yfinance' : 'angel_one';
+    setProvider(next);
+    setPreferredProvider(next);
+    queryClient.invalidateQueries();
+  };
 
   const { data: market } = useQuery({
     queryKey: ['market-overview'],
@@ -251,6 +275,17 @@ export const Layout: React.FC<LayoutProps> = ({ children, themeMode, onToggleThe
               sx={{ display: { xs: 'none', lg: 'inline-flex' }, fontWeight: 800, fontSize: 11.5 }}
             />
           )}
+
+          <Tooltip title="Click to switch Live Data Feed (Angel One SmartAPI / Yahoo Finance)">
+            <Chip
+              size="small"
+              clickable
+              color={provider === 'angel_one' ? 'secondary' : 'info'}
+              label={provider === 'angel_one' ? 'Angel One' : 'Yahoo Live'}
+              onClick={handleToggleProvider}
+              sx={{ fontWeight: 800, fontSize: 11 }}
+            />
+          </Tooltip>
 
           <Tooltip title="Force Refresh Live Cache">
             <IconButton size="small" onClick={handleGlobalRefresh} disabled={refreshing}>
