@@ -50,6 +50,7 @@ import {
 } from '../services/api';
 import { useAppSelector } from '../store/hooks';
 import type { StockItem } from '../types/stock';
+import { OneTimeAccessBanner } from './OneTimeAccessBanner';
 
 const DRAWER_W = 248;
 const BOTTOM_NAV_H = 58;
@@ -338,6 +339,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, themeMode, onToggleThe
           p: { xs: 1.25, sm: 2, md: 2.5 },
         }}
       >
+        <OneTimeAccessBanner />
         {children}
       </Box>
 
