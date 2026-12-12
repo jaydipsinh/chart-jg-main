@@ -1,1 +1,0 @@
-# IPO Apply Assistant module

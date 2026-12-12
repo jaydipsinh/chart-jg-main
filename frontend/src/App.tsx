@@ -1,63 +1,28 @@
 import React, { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { ThemeProvider, CssBaseline, CircularProgress, Box, Typography, Button } from '@mui/material';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Box, Button, CircularProgress, CssBaseline, ThemeProvider, Typography } from '@mui/material';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Provider } from 'react-redux';
-import { store } from './store';
-import { useAppSelector, useAppDispatch } from './store/hooks';
-import { toggleTheme } from './store';
-import { createAppTheme } from './theme/theme';
 import { Layout } from './components/Layout';
+import { store, toggleTheme } from './store';
+import { useAppDispatch, useAppSelector } from './store/hooks';
+import { createAppTheme } from './theme/theme';
 
-// Lazy load pages
-const DashboardPage       = lazy(() => import('./pages/Dashboard'));
-const FutureStocksPage    = lazy(() => import('./pages/FutureStocks'));
-const AllStocksPage       = lazy(() => import('./pages/AllStocks'));
-const HeatMapPage         = lazy(() => import('./pages/HeatMap'));
-const TopBuyPage          = lazy(() => import('./pages/TopBuy'));
-const TopBuyersPage       = lazy(() => import('./pages/TopBuyers'));
-const TopSellersPage      = lazy(() => import('./pages/TopSellers'));
-const VolumeBestPage      = lazy(() => import('./pages/VolumeBest'));
-const SwingBuyPage        = lazy(() => import('./pages/SwingBuy'));
-const WeeklyBuyPage       = lazy(() => import('./pages/WeeklyBuy'));
-const MonthlyBuyPage      = lazy(() => import('./pages/MonthlyBuy'));
-const BreakoutPage        = lazy(() => import('./pages/Breakout'));
-const MomentumPage        = lazy(() => import('./pages/Momentum'));
-const EmaScreenerPage     = lazy(() => import('./pages/EmaScreener'));
-const VolumeShockersPage  = lazy(() => import('./pages/VolumeShockers'));
-const PriceShockersPage   = lazy(() => import('./pages/PriceShockers'));
-const Volume3DShockersPage= lazy(() => import('./pages/Volume3DShockers'));
-const Volume5DShockersPage= lazy(() => import('./pages/Volume5DShockers'));
-const Volume7DShockersPage= lazy(() => import('./pages/Volume7DShockers'));
-const TargetMatrixPage    = lazy(() => import('./pages/TargetMatrix'));
-const QuantScreenerPage   = lazy(() => import('./pages/QuantScreener'));
-const LongBuildupPage     = lazy(() => import('./pages/LongBuildup'));
-const ShortCoveringPage   = lazy(() => import('./pages/ShortCovering'));
-const OiAnalysisPage      = lazy(() => import('./pages/OiAnalysis'));
-const FormulaPage         = lazy(() => import('./pages/Formula'));
-const WatchlistPage       = lazy(() => import('./pages/Watchlist'));
-const PortfolioPage       = lazy(() => import('./pages/Portfolio'));
-const SettingsPage        = lazy(() => import('./pages/Settings'));
-const ScannerPage         = lazy(() => import('./pages/Scanner'));
-const StockDetailPage     = lazy(() => import('./pages/StockDetail'));
-// Additional pages from stock-gemini
-const SignalPage          = lazy(() => import('./pages/Signal'));
-const HistoryPage         = lazy(() => import('./pages/History'));
-const IndicatorsPage      = lazy(() => import('./pages/Indicators'));
-const BacktestPage        = lazy(() => import('./pages/Backtest'));
-const UniversePage        = lazy(() => import('./pages/Universe'));
-// IPO Apply Assistant
-const IPODashboardPage    = lazy(() => import('./pages/IPODashboard'));
-const IPODetailPage        = lazy(() => import('./pages/IPODetail'));
-const IPOHistoryPage       = lazy(() => import('./pages/IPOHistory'));
-const TodayResultPage      = lazy(() => import('./pages/TodayResult'));
-const LatestEventsPage     = lazy(() => import('./pages/LatestEvents'));
+const DashboardPage = lazy(() => import('./pages/Dashboard'));
+const FuturesSharesPage = lazy(() => import('./pages/FuturesShares'));
+const AllSharesPage = lazy(() => import('./pages/AllShares'));
+const TechnicalPage = lazy(() => import('./pages/TechnicalScreener'));
+const FundamentalPage = lazy(() => import('./pages/FundamentalScreener'));
+const EventsNewsPage = lazy(() => import('./pages/EventsNewsPage'));
+const StockDetailPage = lazy(() => import('./pages/StockDetail'));
+const WatchlistPage = lazy(() => import('./pages/Watchlist'));
+const SettingsPage = lazy(() => import('./pages/Settings'));
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       refetchOnWindowFocus: false,
-      retry: 2,
+      retry: 1,
       staleTime: 60_000,
     },
   },
@@ -69,43 +34,32 @@ const Spinner = () => (
   </Box>
 );
 
-interface ErrorBoundaryState {
-  hasError: boolean;
-  error?: Error;
-}
-
-class ErrorBoundary extends React.Component<{ children: React.ReactNode }, ErrorBoundaryState> {
+class ErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean; error?: Error }
+> {
   constructor(props: { children: React.ReactNode }) {
     super(props);
     this.state = { hasError: false };
   }
 
-  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+  static getDerivedStateFromError(error: Error) {
     return { hasError: true, error };
-  }
-
-  componentDidCatch(error: Error, info: React.ErrorInfo) {
-    console.error("ErrorBoundary caught error:", error, info);
   }
 
   render() {
     if (this.state.hasError) {
       return (
-        <Box sx={{ p: 4, textAlign: 'center', maxWidth: 600, mx: 'auto', mt: 8 }}>
+        <Box sx={{ p: 4, textAlign: 'center', maxWidth: 540, mx: 'auto', mt: 8 }}>
           <Typography variant="h5" fontWeight={800} color="error" gutterBottom>
-            ⚠️ Something went wrong
+            Something went wrong
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-            {this.state.error?.message || "An unexpected error occurred."}
+            {this.state.error?.message || 'Unexpected rendering error.'}
           </Typography>
-          <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center' }}>
-            <Button variant="contained" color="primary" onClick={() => window.location.reload()}>
-              🔄 Reload Application
-            </Button>
-            <Button variant="outlined" onClick={() => { this.setState({ hasError: false }); window.location.href = '/'; }}>
-              🏠 Go to Dashboard
-            </Button>
-          </Box>
+          <Button variant="contained" onClick={() => (window.location.href = '/')}>
+            Reload Dashboard
+          </Button>
         </Box>
       );
     }
@@ -113,11 +67,10 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, Error
   }
 }
 
-// Inner component so it can use store hooks
 const AppInner: React.FC = () => {
-  const dispatch   = useAppDispatch();
-  const themeMode  = useAppSelector(s => s.ui.themeMode);
-  const theme      = React.useMemo(() => createAppTheme(themeMode), [themeMode]);
+  const dispatch = useAppDispatch();
+  const themeMode = useAppSelector((s) => s.ui.themeMode);
+  const theme = React.useMemo(() => createAppTheme(themeMode), [themeMode]);
 
   return (
     <ThemeProvider theme={theme}>
@@ -127,67 +80,33 @@ const AppInner: React.FC = () => {
           <Layout themeMode={themeMode} onToggleTheme={() => dispatch(toggleTheme())}>
             <Suspense fallback={<Spinner />}>
               <Routes>
-              <Route path="/"                   element={<DashboardPage />} />
-              <Route path="/quant-screener"     element={<QuantScreenerPage />} />
-              <Route path="/price-shockers"     element={<PriceShockersPage />} />
-              <Route path="/volume-3d-shockers" element={<Volume3DShockersPage />} />
-              <Route path="/volume-5d-shockers" element={<Volume5DShockersPage />} />
-              <Route path="/volume-7d-shockers" element={<Volume7DShockersPage />} />
-              <Route path="/target-matrix"      element={<TargetMatrixPage />} />
-              <Route path="/future-stocks"      element={<FutureStocksPage />} />
-              <Route path="/all-stocks"         element={<AllStocksPage />} />
-              <Route path="/top-buyers"         element={<TopBuyersPage />} />
-              <Route path="/top-sellers"        element={<TopSellersPage />} />
-              <Route path="/volume-best"        element={<VolumeBestPage />} />
-              <Route path="/heatmap"            element={<HeatMapPage />} />
-              <Route path="/top-buy"            element={<TopBuyPage />} />
-              <Route path="/swing-buy"          element={<SwingBuyPage />} />
-              <Route path="/weekly-buy"         element={<WeeklyBuyPage />} />
-              <Route path="/monthly-buy"        element={<MonthlyBuyPage />} />
-              <Route path="/breakout"           element={<BreakoutPage />} />
-              <Route path="/momentum"           element={<MomentumPage />} />
-              <Route path="/ema-screener"       element={<EmaScreenerPage />} />
-              <Route path="/volume-shockers"    element={<VolumeShockersPage />} />
-              <Route path="/long-buildup"       element={<LongBuildupPage />} />
-              <Route path="/short-covering"     element={<ShortCoveringPage />} />
-              <Route path="/oi-analysis"        element={<OiAnalysisPage />} />
-              <Route path="/formula"            element={<FormulaPage />} />
-              <Route path="/formula-understanding" element={<FormulaPage />} />
-              <Route path="/strategy-masterclass"  element={<FormulaPage />} />
-              <Route path="/watchlist"          element={<WatchlistPage />} />
-              <Route path="/portfolio"          element={<PortfolioPage />} />
-              <Route path="/scanner"            element={<ScannerPage />} />
-              <Route path="/stock/:symbol"      element={<StockDetailPage />} />
-              <Route path="/settings"           element={<SettingsPage />} />
-              {/* Additional pages from stock-gemini */}
-              <Route path="/signal"             element={<SignalPage />} />
-              <Route path="/history"            element={<HistoryPage />} />
-              <Route path="/indicators"         element={<IndicatorsPage />} />
-              <Route path="/backtest"           element={<BacktestPage />} />
-              <Route path="/universe"           element={<UniversePage />} />
-              {/* IPO Apply Assistant */}
-              <Route path="/ipo"                element={<IPODashboardPage />} />
-              <Route path="/ipo/history"        element={<IPOHistoryPage />} />
-              <Route path="/ipo/:ipo_id"        element={<IPODetailPage />} />
-              {/* Today's Result & Latest Events */}
-              <Route path="/today-result"      element={<TodayResultPage />} />
-              <Route path="/latest-events"     element={<LatestEventsPage />} />
-              <Route path="/events"            element={<LatestEventsPage />} />
-            </Routes>
-          </Suspense>
-        </Layout>
+                <Route path="/" element={<DashboardPage />} />
+                <Route path="/futures" element={<FuturesSharesPage />} />
+                <Route path="/future-stocks" element={<Navigate to="/futures" replace />} />
+                <Route path="/all-stocks" element={<AllSharesPage />} />
+                <Route path="/technical" element={<TechnicalPage />} />
+                <Route path="/fundamental" element={<FundamentalPage />} />
+                <Route path="/events-news" element={<EventsNewsPage />} />
+                <Route path="/latest-events" element={<Navigate to="/events-news" replace />} />
+                <Route path="/stock/:symbol" element={<StockDetailPage />} />
+                <Route path="/watchlist" element={<WatchlistPage />} />
+                <Route path="/settings" element={<SettingsPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </Layout>
         </ErrorBoundary>
       </BrowserRouter>
     </ThemeProvider>
   );
 };
 
-const App: React.FC = () => (
-  <Provider store={store}>
-    <QueryClientProvider client={queryClient}>
-      <AppInner />
-    </QueryClientProvider>
-  </Provider>
-);
-
-export default App;
+export default function App() {
+  return (
+    <Provider store={store}>
+      <QueryClientProvider client={queryClient}>
+        <AppInner />
+      </QueryClientProvider>
+    </Provider>
+  );
+}

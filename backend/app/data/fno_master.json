@@ -1,0 +1,1647 @@
+[
+  {
+    "symbol": "AARTIIND",
+    "name": "Aarti Industries Ltd",
+    "sector": "Chemicals",
+    "cap_category": "Mid Cap",
+    "lot_size": 1000
+  },
+  {
+    "symbol": "ABB",
+    "name": "ABB India Ltd",
+    "sector": "Capital Goods",
+    "cap_category": "Large Cap",
+    "lot_size": 125
+  },
+  {
+    "symbol": "ABBOTINDIA",
+    "name": "Abbott India Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Mid Cap",
+    "lot_size": 40
+  },
+  {
+    "symbol": "ABCAPITAL",
+    "name": "Aditya Birla Capital Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 2700
+  },
+  {
+    "symbol": "ABFRL",
+    "name": "Aditya Birla Fashion & Retail Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Mid Cap",
+    "lot_size": 2600
+  },
+  {
+    "symbol": "ACC",
+    "name": "ACC Ltd",
+    "sector": "Cement & Construction",
+    "cap_category": "Large Cap",
+    "lot_size": 300
+  },
+  {
+    "symbol": "ADANIENT",
+    "name": "Adani Enterprises Ltd",
+    "sector": "Metals & Mining",
+    "cap_category": "Large Cap",
+    "lot_size": 300
+  },
+  {
+    "symbol": "ADANIPORTS",
+    "name": "Adani Ports & SEZ Ltd",
+    "sector": "Realty & Infrastructure",
+    "cap_category": "Large Cap",
+    "lot_size": 400
+  },
+  {
+    "symbol": "ADANIGREEN",
+    "name": "Adani Green Energy Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 300
+  },
+  {
+    "symbol": "ADANIPOWER",
+    "name": "Adani Power Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 875
+  },
+  {
+    "symbol": "ALKEM",
+    "name": "Alkem Laboratories Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Mid Cap",
+    "lot_size": 150
+  },
+  {
+    "symbol": "AMBER",
+    "name": "Amber Enterprises Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Mid Cap",
+    "lot_size": 100
+  },
+  {
+    "symbol": "AMBUJACEM",
+    "name": "Ambuja Cements Ltd",
+    "sector": "Cement & Construction",
+    "cap_category": "Large Cap",
+    "lot_size": 900
+  },
+  {
+    "symbol": "ANGELONE",
+    "name": "Angel One Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 250
+  },
+  {
+    "symbol": "APLAPOLLO",
+    "name": "APL Apollo Tubes Ltd",
+    "sector": "Metals & Mining",
+    "cap_category": "Mid Cap",
+    "lot_size": 350
+  },
+  {
+    "symbol": "APOLLOHOSP",
+    "name": "Apollo Hospitals Enterprise Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Large Cap",
+    "lot_size": 125
+  },
+  {
+    "symbol": "APOLLOTYRE",
+    "name": "Apollo Tyres Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Mid Cap",
+    "lot_size": 1700
+  },
+  {
+    "symbol": "ASHOKLEY",
+    "name": "Ashok Leyland Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 5000
+  },
+  {
+    "symbol": "ASIANPAINT",
+    "name": "Asian Paints Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Large Cap",
+    "lot_size": 200
+  },
+  {
+    "symbol": "ASTRAL",
+    "name": "Astral Ltd",
+    "sector": "Cement & Construction",
+    "cap_category": "Mid Cap",
+    "lot_size": 275
+  },
+  {
+    "symbol": "ATUL",
+    "name": "Atul Ltd",
+    "sector": "Chemicals",
+    "cap_category": "Mid Cap",
+    "lot_size": 75
+  },
+  {
+    "symbol": "AUBANK",
+    "name": "AU Small Finance Bank Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 1000
+  },
+  {
+    "symbol": "AUROPHARMA",
+    "name": "Aurobindo Pharma Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Large Cap",
+    "lot_size": 550
+  },
+  {
+    "symbol": "AXISBANK",
+    "name": "Axis Bank Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 625
+  },
+  {
+    "symbol": "BAJAJ-AUTO",
+    "name": "Bajaj Auto Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 75
+  },
+  {
+    "symbol": "BAJAJFINSV",
+    "name": "Bajaj Finserv Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 500
+  },
+  {
+    "symbol": "BAJFINANCE",
+    "name": "Bajaj Finance Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 125
+  },
+  {
+    "symbol": "BALKRISIND",
+    "name": "Balkrishna Industries Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Mid Cap",
+    "lot_size": 300
+  },
+  {
+    "symbol": "BALRAMCHIN",
+    "name": "Balrampur Chini Mills Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Mid Cap",
+    "lot_size": 1600
+  },
+  {
+    "symbol": "BANDHANBNK",
+    "name": "Bandhan Bank Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 2500
+  },
+  {
+    "symbol": "BANKBARODA",
+    "name": "Bank of Baroda",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 2925
+  },
+  {
+    "symbol": "BANKINDIA",
+    "name": "Bank of India",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 4000
+  },
+  {
+    "symbol": "BATAINDIA",
+    "name": "Bata India Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Mid Cap",
+    "lot_size": 375
+  },
+  {
+    "symbol": "BDL",
+    "name": "Bharat Dynamics Ltd",
+    "sector": "Capital Goods & Defence",
+    "cap_category": "Mid Cap",
+    "lot_size": 400
+  },
+  {
+    "symbol": "BEL",
+    "name": "Bharat Electronics Ltd",
+    "sector": "Capital Goods & Defence",
+    "cap_category": "Large Cap",
+    "lot_size": 2600
+  },
+  {
+    "symbol": "BERGEPAINT",
+    "name": "Berger Paints India Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Large Cap",
+    "lot_size": 1100
+  },
+  {
+    "symbol": "BHARTIARTL",
+    "name": "Bharti Airtel Ltd",
+    "sector": "Telecom",
+    "cap_category": "Large Cap",
+    "lot_size": 475
+  },
+  {
+    "symbol": "BHARATFORG",
+    "name": "Bharat Forge Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 500
+  },
+  {
+    "symbol": "BHEL",
+    "name": "Bharat Heavy Electricals Ltd",
+    "sector": "Capital Goods & Defence",
+    "cap_category": "Large Cap",
+    "lot_size": 2250
+  },
+  {
+    "symbol": "BIOCON",
+    "name": "Biocon Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Mid Cap",
+    "lot_size": 2500
+  },
+  {
+    "symbol": "BOSCHLTD",
+    "name": "Bosch Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 25
+  },
+  {
+    "symbol": "BPCL",
+    "name": "Bharat Petroleum Corporation Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 1800
+  },
+  {
+    "symbol": "BRITANNIA",
+    "name": "Britannia Industries Ltd",
+    "sector": "FMCG",
+    "cap_category": "Large Cap",
+    "lot_size": 125
+  },
+  {
+    "symbol": "BSE",
+    "name": "BSE Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 250
+  },
+  {
+    "symbol": "BSOFT",
+    "name": "Birlasoft Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Mid Cap",
+    "lot_size": 1000
+  },
+  {
+    "symbol": "CANBK",
+    "name": "Canara Bank",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 6750
+  },
+  {
+    "symbol": "CANFINHOME",
+    "name": "Can Fin Homes Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 975
+  },
+  {
+    "symbol": "CDSL",
+    "name": "Central Depository Services India Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 400
+  },
+  {
+    "symbol": "CESC",
+    "name": "CESC Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Mid Cap",
+    "lot_size": 3100
+  },
+  {
+    "symbol": "CGPOWER",
+    "name": "CG Power & Industrial Solutions Ltd",
+    "sector": "Capital Goods",
+    "cap_category": "Large Cap",
+    "lot_size": 850
+  },
+  {
+    "symbol": "CHAMBLFERT",
+    "name": "Chambal Fertilisers & Chemicals Ltd",
+    "sector": "Chemicals",
+    "cap_category": "Mid Cap",
+    "lot_size": 1500
+  },
+  {
+    "symbol": "CHOLAFIN",
+    "name": "Cholamandalam Investment & Finance Co",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 625
+  },
+  {
+    "symbol": "CIPLA",
+    "name": "Cipla Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Large Cap",
+    "lot_size": 650
+  },
+  {
+    "symbol": "COALINDIA",
+    "name": "Coal India Ltd",
+    "sector": "Metals & Mining",
+    "cap_category": "Large Cap",
+    "lot_size": 2100
+  },
+  {
+    "symbol": "COCHINSHIP",
+    "name": "Cochin Shipyard Ltd",
+    "sector": "Capital Goods & Defence",
+    "cap_category": "Mid Cap",
+    "lot_size": 350
+  },
+  {
+    "symbol": "COFORGE",
+    "name": "Coforge Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Mid Cap",
+    "lot_size": 150
+  },
+  {
+    "symbol": "COLPAL",
+    "name": "Colgate-Palmolive India Ltd",
+    "sector": "FMCG",
+    "cap_category": "Large Cap",
+    "lot_size": 200
+  },
+  {
+    "symbol": "CONCOR",
+    "name": "Container Corporation of India Ltd",
+    "sector": "Realty & Infrastructure",
+    "cap_category": "Large Cap",
+    "lot_size": 1000
+  },
+  {
+    "symbol": "COROMANDEL",
+    "name": "Coromandel International Ltd",
+    "sector": "Chemicals",
+    "cap_category": "Mid Cap",
+    "lot_size": 350
+  },
+  {
+    "symbol": "CROMPTON",
+    "name": "Crompton Greaves Consumer Electricals",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Mid Cap",
+    "lot_size": 1800
+  },
+  {
+    "symbol": "CUB",
+    "name": "City Union Bank Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 3100
+  },
+  {
+    "symbol": "CUMMINSIND",
+    "name": "Cummins India Ltd",
+    "sector": "Capital Goods",
+    "cap_category": "Large Cap",
+    "lot_size": 200
+  },
+  {
+    "symbol": "CYIENT",
+    "name": "Cyient Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Mid Cap",
+    "lot_size": 300
+  },
+  {
+    "symbol": "DABUR",
+    "name": "Dabur India Ltd",
+    "sector": "FMCG",
+    "cap_category": "Large Cap",
+    "lot_size": 1250
+  },
+  {
+    "symbol": "DALBHARAT",
+    "name": "Dalmia Bharat Ltd",
+    "sector": "Cement & Construction",
+    "cap_category": "Mid Cap",
+    "lot_size": 300
+  },
+  {
+    "symbol": "DEEPAKNTR",
+    "name": "Deepak Nitrite Ltd",
+    "sector": "Chemicals",
+    "cap_category": "Mid Cap",
+    "lot_size": 300
+  },
+  {
+    "symbol": "DELHIVERY",
+    "name": "Delhivery Ltd",
+    "sector": "Services",
+    "cap_category": "Mid Cap",
+    "lot_size": 1300
+  },
+  {
+    "symbol": "DELTACORP",
+    "name": "Delta Corp Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Small Cap",
+    "lot_size": 3000
+  },
+  {
+    "symbol": "DIVISLAB",
+    "name": "Divi's Laboratories Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Large Cap",
+    "lot_size": 150
+  },
+  {
+    "symbol": "DIXON",
+    "name": "Dixon Technologies India Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Large Cap",
+    "lot_size": 100
+  },
+  {
+    "symbol": "DLF",
+    "name": "DLF Ltd",
+    "sector": "Realty & Infrastructure",
+    "cap_category": "Large Cap",
+    "lot_size": 825
+  },
+  {
+    "symbol": "DRREDDY",
+    "name": "Dr. Reddy's Laboratories Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Large Cap",
+    "lot_size": 125
+  },
+  {
+    "symbol": "EICHERMOT",
+    "name": "Eicher Motors Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 175
+  },
+  {
+    "symbol": "ESCORTS",
+    "name": "Escorts Kubota Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Mid Cap",
+    "lot_size": 175
+  },
+  {
+    "symbol": "EXIDEIND",
+    "name": "Exide Industries Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Mid Cap",
+    "lot_size": 1200
+  },
+  {
+    "symbol": "FEDERALBNK",
+    "name": "Federal Bank Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 5000
+  },
+  {
+    "symbol": "GAIL",
+    "name": "GAIL India Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 3250
+  },
+  {
+    "symbol": "GLENMARK",
+    "name": "Glenmark Pharmaceuticals Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Mid Cap",
+    "lot_size": 475
+  },
+  {
+    "symbol": "GMRINFRA",
+    "name": "GMR Airports Infrastructure Ltd",
+    "sector": "Realty & Infrastructure",
+    "cap_category": "Large Cap",
+    "lot_size": 6000
+  },
+  {
+    "symbol": "GNFC",
+    "name": "Gujarat Narmada Valley Fertilizers",
+    "sector": "Chemicals",
+    "cap_category": "Mid Cap",
+    "lot_size": 1300
+  },
+  {
+    "symbol": "GODREJCP",
+    "name": "Godrej Consumer Products Ltd",
+    "sector": "FMCG",
+    "cap_category": "Large Cap",
+    "lot_size": 500
+  },
+  {
+    "symbol": "GODREJPROP",
+    "name": "Godrej Properties Ltd",
+    "sector": "Realty & Infrastructure",
+    "cap_category": "Large Cap",
+    "lot_size": 250
+  },
+  {
+    "symbol": "GRANULES",
+    "name": "Granules India Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Mid Cap",
+    "lot_size": 1000
+  },
+  {
+    "symbol": "GRASIM",
+    "name": "Grasim Industries Ltd",
+    "sector": "Cement & Construction",
+    "cap_category": "Large Cap",
+    "lot_size": 250
+  },
+  {
+    "symbol": "GUJGASLTD",
+    "name": "Gujarat Gas Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Mid Cap",
+    "lot_size": 1250
+  },
+  {
+    "symbol": "HAL",
+    "name": "Hindustan Aeronautics Ltd",
+    "sector": "Capital Goods & Defence",
+    "cap_category": "Large Cap",
+    "lot_size": 150
+  },
+  {
+    "symbol": "HAVELLS",
+    "name": "Havells India Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Large Cap",
+    "lot_size": 500
+  },
+  {
+    "symbol": "HCLTECH",
+    "name": "HCL Technologies Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Large Cap",
+    "lot_size": 350
+  },
+  {
+    "symbol": "HDFCAMC",
+    "name": "HDFC Asset Management Company Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 150
+  },
+  {
+    "symbol": "HDFCBANK",
+    "name": "HDFC Bank Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 550
+  },
+  {
+    "symbol": "HDFCLIFE",
+    "name": "HDFC Life Insurance Company Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 1100
+  },
+  {
+    "symbol": "HEROMOTOCO",
+    "name": "Hero MotoCorp Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 150
+  },
+  {
+    "symbol": "HINDALCO",
+    "name": "Hindalco Industries Ltd",
+    "sector": "Metals & Mining",
+    "cap_category": "Large Cap",
+    "lot_size": 1400
+  },
+  {
+    "symbol": "HINDCOPPER",
+    "name": "Hindustan Copper Ltd",
+    "sector": "Metals & Mining",
+    "cap_category": "Mid Cap",
+    "lot_size": 1900
+  },
+  {
+    "symbol": "HINDPETRO",
+    "name": "Hindustan Petroleum Corporation",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 2025
+  },
+  {
+    "symbol": "HINDUNILVR",
+    "name": "Hindustan Unilever Ltd",
+    "sector": "FMCG",
+    "cap_category": "Large Cap",
+    "lot_size": 300
+  },
+  {
+    "symbol": "HUDCO",
+    "name": "Housing and Urban Development Corp",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 2600
+  },
+  {
+    "symbol": "ICICIBANK",
+    "name": "ICICI Bank Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 700
+  },
+  {
+    "symbol": "ICICIGI",
+    "name": "ICICI Lombard General Insurance Co",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 350
+  },
+  {
+    "symbol": "ICICIPRULI",
+    "name": "ICICI Prudential Life Insurance Co",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 900
+  },
+  {
+    "symbol": "IDEA",
+    "name": "Vodafone Idea Ltd",
+    "sector": "Telecom",
+    "cap_category": "Mid Cap",
+    "lot_size": 40000
+  },
+  {
+    "symbol": "IDFC",
+    "name": "IDFC Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 5000
+  },
+  {
+    "symbol": "IDFCFIRSTB",
+    "name": "IDFC First Bank Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 7500
+  },
+  {
+    "symbol": "IEX",
+    "name": "Indian Energy Exchange Ltd",
+    "sector": "Services",
+    "cap_category": "Mid Cap",
+    "lot_size": 3750
+  },
+  {
+    "symbol": "IGL",
+    "name": "Indraprastha Gas Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Mid Cap",
+    "lot_size": 1375
+  },
+  {
+    "symbol": "INDHOTEL",
+    "name": "The Indian Hotels Company Ltd (Taj)",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Large Cap",
+    "lot_size": 1000
+  },
+  {
+    "symbol": "INDIACEM",
+    "name": "The India Cements Ltd",
+    "sector": "Cement & Construction",
+    "cap_category": "Mid Cap",
+    "lot_size": 1900
+  },
+  {
+    "symbol": "INDIAMART",
+    "name": "IndiaMART InterMESH Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Mid Cap",
+    "lot_size": 250
+  },
+  {
+    "symbol": "INDIANB",
+    "name": "Indian Bank",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 1200
+  },
+  {
+    "symbol": "INDIGO",
+    "name": "InterGlobe Aviation Ltd (IndiGo)",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Large Cap",
+    "lot_size": 150
+  },
+  {
+    "symbol": "INDUSINDBK",
+    "name": "IndusInd Bank Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 500
+  },
+  {
+    "symbol": "INDUSTOWER",
+    "name": "Indus Towers Ltd",
+    "sector": "Telecom",
+    "cap_category": "Large Cap",
+    "lot_size": 2100
+  },
+  {
+    "symbol": "INFY",
+    "name": "Infosys Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Large Cap",
+    "lot_size": 400
+  },
+  {
+    "symbol": "INOXWIND",
+    "name": "Inox Wind Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Mid Cap",
+    "lot_size": 2800
+  },
+  {
+    "symbol": "IOC",
+    "name": "Indian Oil Corporation Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 4875
+  },
+  {
+    "symbol": "IPCALAB",
+    "name": "IPCA Laboratories Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Mid Cap",
+    "lot_size": 450
+  },
+  {
+    "symbol": "IRB",
+    "name": "IRB Infrastructure Developers Ltd",
+    "sector": "Realty & Infrastructure",
+    "cap_category": "Mid Cap",
+    "lot_size": 8500
+  },
+  {
+    "symbol": "IRCTC",
+    "name": "Indian Railway Catering & Tourism",
+    "sector": "Services",
+    "cap_category": "Large Cap",
+    "lot_size": 875
+  },
+  {
+    "symbol": "IREDA",
+    "name": "Indian Renewable Energy Agency",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 2500
+  },
+  {
+    "symbol": "IRFC",
+    "name": "Indian Railway Finance Corporation",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 3500
+  },
+  {
+    "symbol": "ITC",
+    "name": "ITC Ltd",
+    "sector": "FMCG",
+    "cap_category": "Large Cap",
+    "lot_size": 1600
+  },
+  {
+    "symbol": "JINDALSTEL",
+    "name": "Jindal Steel & Power Ltd",
+    "sector": "Metals & Mining",
+    "cap_category": "Large Cap",
+    "lot_size": 625
+  },
+  {
+    "symbol": "JIOFIN",
+    "name": "Jio Financial Services Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 1800
+  },
+  {
+    "symbol": "JKCEMENT",
+    "name": "JK Cement Ltd",
+    "sector": "Cement & Construction",
+    "cap_category": "Mid Cap",
+    "lot_size": 125
+  },
+  {
+    "symbol": "JSWENERGY",
+    "name": "JSW Energy Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 1000
+  },
+  {
+    "symbol": "JSWINFRA",
+    "name": "JSW Infrastructure Ltd",
+    "sector": "Realty & Infrastructure",
+    "cap_category": "Mid Cap",
+    "lot_size": 2100
+  },
+  {
+    "symbol": "JSWSTEEL",
+    "name": "JSW Steel Ltd",
+    "sector": "Metals & Mining",
+    "cap_category": "Large Cap",
+    "lot_size": 675
+  },
+  {
+    "symbol": "JUBLFOOD",
+    "name": "Jubilant FoodWorks Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Large Cap",
+    "lot_size": 1250
+  },
+  {
+    "symbol": "KALYANKJIL",
+    "name": "Kalyan Jewellers India Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Large Cap",
+    "lot_size": 1000
+  },
+  {
+    "symbol": "KEI",
+    "name": "KEI Industries Ltd",
+    "sector": "Capital Goods",
+    "cap_category": "Mid Cap",
+    "lot_size": 125
+  },
+  {
+    "symbol": "KOTAKBANK",
+    "name": "Kotak Mahindra Bank Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 400
+  },
+  {
+    "symbol": "KPITTECH",
+    "name": "KPIT Technologies Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Large Cap",
+    "lot_size": 350
+  },
+  {
+    "symbol": "LALPATHLAB",
+    "name": "Dr. Lal PathLabs Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Mid Cap",
+    "lot_size": 200
+  },
+  {
+    "symbol": "LAURUSLABS",
+    "name": "Laurus Labs Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Mid Cap",
+    "lot_size": 1500
+  },
+  {
+    "symbol": "LICHSGFIN",
+    "name": "LIC Housing Finance Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 1000
+  },
+  {
+    "symbol": "LICI",
+    "name": "Life Insurance Corporation of India",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 600
+  },
+  {
+    "symbol": "LODHA",
+    "name": "Macrotech Developers Ltd (Lodha)",
+    "sector": "Realty & Infrastructure",
+    "cap_category": "Large Cap",
+    "lot_size": 450
+  },
+  {
+    "symbol": "LT",
+    "name": "Larsen & Toubro Ltd",
+    "sector": "Capital Goods",
+    "cap_category": "Large Cap",
+    "lot_size": 175
+  },
+  {
+    "symbol": "LTF",
+    "name": "L&T Finance Holdings Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 3848
+  },
+  {
+    "symbol": "LTIM",
+    "name": "LTIMindtree Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Large Cap",
+    "lot_size": 150
+  },
+  {
+    "symbol": "LTTS",
+    "name": "L&T Technology Services Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Mid Cap",
+    "lot_size": 150
+  },
+  {
+    "symbol": "LUPIN",
+    "name": "Lupin Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Large Cap",
+    "lot_size": 350
+  },
+  {
+    "symbol": "M&M",
+    "name": "Mahindra & Mahindra Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 350
+  },
+  {
+    "symbol": "M&MFIN",
+    "name": "M&M Financial Services Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 2000
+  },
+  {
+    "symbol": "MANAPPURAM",
+    "name": "Manappuram Finance Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 3000
+  },
+  {
+    "symbol": "MARICO",
+    "name": "Marico Ltd",
+    "sector": "FMCG",
+    "cap_category": "Large Cap",
+    "lot_size": 1200
+  },
+  {
+    "symbol": "MARUTI",
+    "name": "Maruti Suzuki India Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 50
+  },
+  {
+    "symbol": "MAXHEALTH",
+    "name": "Max Healthcare Institute Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Large Cap",
+    "lot_size": 650
+  },
+  {
+    "symbol": "MAZDOCK",
+    "name": "Mazagon Dock Shipbuilders Ltd",
+    "sector": "Capital Goods & Defence",
+    "cap_category": "Large Cap",
+    "lot_size": 150
+  },
+  {
+    "symbol": "MCX",
+    "name": "Multi Commodity Exchange of India",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 125
+  },
+  {
+    "symbol": "METROPOLIS",
+    "name": "Metropolis Healthcare Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Mid Cap",
+    "lot_size": 300
+  },
+  {
+    "symbol": "MFSL",
+    "name": "Max Financial Services Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 500
+  },
+  {
+    "symbol": "MGL",
+    "name": "Mahanagar Gas Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Mid Cap",
+    "lot_size": 400
+  },
+  {
+    "symbol": "MOTHERSON",
+    "name": "Samvardhana Motherson International",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 3100
+  },
+  {
+    "symbol": "MPHASIS",
+    "name": "Mphasis Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Large Cap",
+    "lot_size": 275
+  },
+  {
+    "symbol": "MRF",
+    "name": "MRF Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 5
+  },
+  {
+    "symbol": "MUTHOOTFIN",
+    "name": "Muthoot Finance Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 550
+  },
+  {
+    "symbol": "NATIONALUM",
+    "name": "National Aluminium Company Ltd",
+    "sector": "Metals & Mining",
+    "cap_category": "Mid Cap",
+    "lot_size": 3750
+  },
+  {
+    "symbol": "NAUKRI",
+    "name": "Info Edge India Ltd (Naukri)",
+    "sector": "IT & Tech",
+    "cap_category": "Large Cap",
+    "lot_size": 125
+  },
+  {
+    "symbol": "NAVINFLUOR",
+    "name": "Navin Fluorine International Ltd",
+    "sector": "Chemicals",
+    "cap_category": "Mid Cap",
+    "lot_size": 175
+  },
+  {
+    "symbol": "NBCC",
+    "name": "NBCC India Ltd",
+    "sector": "Cement & Construction",
+    "cap_category": "Mid Cap",
+    "lot_size": 3000
+  },
+  {
+    "symbol": "NESTLEIND",
+    "name": "Nestle India Ltd",
+    "sector": "FMCG",
+    "cap_category": "Large Cap",
+    "lot_size": 200
+  },
+  {
+    "symbol": "NHPC",
+    "name": "NHPC Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 6000
+  },
+  {
+    "symbol": "NMDC",
+    "name": "NMDC Ltd",
+    "sector": "Metals & Mining",
+    "cap_category": "Large Cap",
+    "lot_size": 2700
+  },
+  {
+    "symbol": "NTPC",
+    "name": "NTPC Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 1500
+  },
+  {
+    "symbol": "NUVAMA",
+    "name": "Nuvama Wealth Management Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 100
+  },
+  {
+    "symbol": "OBEROIRLTY",
+    "name": "Oberoi Realty Ltd",
+    "sector": "Realty & Infrastructure",
+    "cap_category": "Large Cap",
+    "lot_size": 350
+  },
+  {
+    "symbol": "OFSS",
+    "name": "Oracle Financial Services Software",
+    "sector": "IT & Tech",
+    "cap_category": "Large Cap",
+    "lot_size": 100
+  },
+  {
+    "symbol": "OIL",
+    "name": "Oil India Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 1050
+  },
+  {
+    "symbol": "ONGC",
+    "name": "Oil & Natural Gas Corporation Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 2250
+  },
+  {
+    "symbol": "PAGEIND",
+    "name": "Page Industries Ltd (Jockey)",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Mid Cap",
+    "lot_size": 15
+  },
+  {
+    "symbol": "PAYTM",
+    "name": "One97 Communications Ltd (Paytm)",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 850
+  },
+  {
+    "symbol": "PEL",
+    "name": "Piramal Enterprises Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 750
+  },
+  {
+    "symbol": "PERSISTENT",
+    "name": "Persistent Systems Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Large Cap",
+    "lot_size": 150
+  },
+  {
+    "symbol": "PETRONET",
+    "name": "Petronet LNG Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 1800
+  },
+  {
+    "symbol": "PFC",
+    "name": "Power Finance Corporation Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 1300
+  },
+  {
+    "symbol": "PHOENIXLTD",
+    "name": "The Phoenix Mills Ltd",
+    "sector": "Realty & Infrastructure",
+    "cap_category": "Large Cap",
+    "lot_size": 350
+  },
+  {
+    "symbol": "PIDILITIND",
+    "name": "Pidilite Industries Ltd (Fevicol)",
+    "sector": "Chemicals",
+    "cap_category": "Large Cap",
+    "lot_size": 250
+  },
+  {
+    "symbol": "PIIND",
+    "name": "PI Industries Ltd",
+    "sector": "Chemicals",
+    "cap_category": "Large Cap",
+    "lot_size": 175
+  },
+  {
+    "symbol": "PNB",
+    "name": "Punjab National Bank",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 6000
+  },
+  {
+    "symbol": "POLYCAB",
+    "name": "Polycab India Ltd",
+    "sector": "Capital Goods",
+    "cap_category": "Large Cap",
+    "lot_size": 100
+  },
+  {
+    "symbol": "POONAWALLA",
+    "name": "Poonawalla Fincorp Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 1500
+  },
+  {
+    "symbol": "POWERGRID",
+    "name": "Power Grid Corporation of India",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 1800
+  },
+  {
+    "symbol": "PRESTIGE",
+    "name": "Prestige Estates Projects Ltd",
+    "sector": "Realty & Infrastructure",
+    "cap_category": "Large Cap",
+    "lot_size": 350
+  },
+  {
+    "symbol": "PVRINOX",
+    "name": "PVR INOX Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Mid Cap",
+    "lot_size": 400
+  },
+  {
+    "symbol": "RAMCOCEM",
+    "name": "The Ramco Cements Ltd",
+    "sector": "Cement & Construction",
+    "cap_category": "Mid Cap",
+    "lot_size": 850
+  },
+  {
+    "symbol": "RBLBANK",
+    "name": "RBL Bank Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 2500
+  },
+  {
+    "symbol": "RECLTD",
+    "name": "REC Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 1400
+  },
+  {
+    "symbol": "RELIANCE",
+    "name": "Reliance Industries Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 250
+  },
+  {
+    "symbol": "RVNL",
+    "name": "Rail Vikas Nigam Ltd",
+    "sector": "Realty & Infrastructure",
+    "cap_category": "Large Cap",
+    "lot_size": 1200
+  },
+  {
+    "symbol": "SAIL",
+    "name": "Steel Authority of India Ltd",
+    "sector": "Metals & Mining",
+    "cap_category": "Large Cap",
+    "lot_size": 4000
+  },
+  {
+    "symbol": "SBICARD",
+    "name": "SBI Cards & Payment Services Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 800
+  },
+  {
+    "symbol": "SBILIFE",
+    "name": "SBI Life Insurance Company Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 375
+  },
+  {
+    "symbol": "SBIN",
+    "name": "State Bank of India (SBI)",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 750
+  },
+  {
+    "symbol": "SHREECEM",
+    "name": "Shree Cement Ltd",
+    "sector": "Cement & Construction",
+    "cap_category": "Large Cap",
+    "lot_size": 25
+  },
+  {
+    "symbol": "SHRIRAMFIN",
+    "name": "Shriram Finance Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 200
+  },
+  {
+    "symbol": "SIEMENS",
+    "name": "Siemens Ltd",
+    "sector": "Capital Goods",
+    "cap_category": "Large Cap",
+    "lot_size": 125
+  },
+  {
+    "symbol": "SJVN",
+    "name": "SJVN Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Mid Cap",
+    "lot_size": 4500
+  },
+  {
+    "symbol": "SOLARINDS",
+    "name": "Solar Industries India Ltd",
+    "sector": "Chemicals",
+    "cap_category": "Large Cap",
+    "lot_size": 75
+  },
+  {
+    "symbol": "SONACOMS",
+    "name": "Sona BLW Precision Forgings Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 950
+  },
+  {
+    "symbol": "SRF",
+    "name": "SRF Ltd",
+    "sector": "Chemicals",
+    "cap_category": "Large Cap",
+    "lot_size": 375
+  },
+  {
+    "symbol": "SUNPHARMA",
+    "name": "Sun Pharmaceutical Industries",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Large Cap",
+    "lot_size": 350
+  },
+  {
+    "symbol": "SUNTV",
+    "name": "Sun TV Network Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Mid Cap",
+    "lot_size": 750
+  },
+  {
+    "symbol": "SUZLON",
+    "name": "Suzlon Energy Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 7500
+  },
+  {
+    "symbol": "SYNGENE",
+    "name": "Syngene International Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Mid Cap",
+    "lot_size": 1000
+  },
+  {
+    "symbol": "TATACHEM",
+    "name": "Tata Chemicals Ltd",
+    "sector": "Chemicals",
+    "cap_category": "Mid Cap",
+    "lot_size": 550
+  },
+  {
+    "symbol": "TATACOMM",
+    "name": "Tata Communications Ltd",
+    "sector": "Telecom",
+    "cap_category": "Large Cap",
+    "lot_size": 300
+  },
+  {
+    "symbol": "TATACONSUM",
+    "name": "Tata Consumer Products Ltd",
+    "sector": "FMCG",
+    "cap_category": "Large Cap",
+    "lot_size": 450
+  },
+  {
+    "symbol": "TATAELXSI",
+    "name": "Tata Elxsi Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Mid Cap",
+    "lot_size": 100
+  },
+  {
+    "symbol": "TATAINVEST",
+    "name": "Tata Investment Corporation Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 100
+  },
+  {
+    "symbol": "TATAMOTORS",
+    "name": "Tata Motors Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 575
+  },
+  {
+    "symbol": "TATAPOWER",
+    "name": "Tata Power Company Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 1350
+  },
+  {
+    "symbol": "TATASTEEL",
+    "name": "Tata Steel Ltd",
+    "sector": "Metals & Mining",
+    "cap_category": "Large Cap",
+    "lot_size": 2750
+  },
+  {
+    "symbol": "TATATECH",
+    "name": "Tata Technologies Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Mid Cap",
+    "lot_size": 500
+  },
+  {
+    "symbol": "TCS",
+    "name": "Tata Consultancy Services Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Large Cap",
+    "lot_size": 175
+  },
+  {
+    "symbol": "TECHM",
+    "name": "Tech Mahindra Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Large Cap",
+    "lot_size": 600
+  },
+  {
+    "symbol": "TIINDIA",
+    "name": "Tube Investments of India Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 150
+  },
+  {
+    "symbol": "TITAN",
+    "name": "Titan Company Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Large Cap",
+    "lot_size": 175
+  },
+  {
+    "symbol": "TORNTPHARM",
+    "name": "Torrent Pharmaceuticals Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Large Cap",
+    "lot_size": 250
+  },
+  {
+    "symbol": "TORNTPOWER",
+    "name": "Torrent Power Ltd",
+    "sector": "Energy & Power",
+    "cap_category": "Large Cap",
+    "lot_size": 375
+  },
+  {
+    "symbol": "TRENT",
+    "name": "Trent Ltd (Westside/Zudio)",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Large Cap",
+    "lot_size": 100
+  },
+  {
+    "symbol": "TVSMOTOR",
+    "name": "TVS Motor Company Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 250
+  },
+  {
+    "symbol": "UBL",
+    "name": "United Breweries Ltd",
+    "sector": "FMCG",
+    "cap_category": "Mid Cap",
+    "lot_size": 350
+  },
+  {
+    "symbol": "ULTRACEMCO",
+    "name": "UltraTech Cement Ltd",
+    "sector": "Cement & Construction",
+    "cap_category": "Large Cap",
+    "lot_size": 50
+  },
+  {
+    "symbol": "UNIONBANK",
+    "name": "Union Bank of India",
+    "sector": "Banking & Finance",
+    "cap_category": "Large Cap",
+    "lot_size": 4750
+  },
+  {
+    "symbol": "UNOMINDA",
+    "name": "Uno Minda Ltd",
+    "sector": "Auto & Ancillaries",
+    "cap_category": "Large Cap",
+    "lot_size": 500
+  },
+  {
+    "symbol": "UPL",
+    "name": "UPL Ltd",
+    "sector": "Chemicals",
+    "cap_category": "Mid Cap",
+    "lot_size": 1300
+  },
+  {
+    "symbol": "VBL",
+    "name": "Varun Beverages Ltd",
+    "sector": "FMCG",
+    "cap_category": "Large Cap",
+    "lot_size": 375
+  },
+  {
+    "symbol": "VEDL",
+    "name": "Vedanta Ltd",
+    "sector": "Metals & Mining",
+    "cap_category": "Large Cap",
+    "lot_size": 1150
+  },
+  {
+    "symbol": "VOLTAS",
+    "name": "Voltas Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Large Cap",
+    "lot_size": 375
+  },
+  {
+    "symbol": "WIPRO",
+    "name": "Wipro Ltd",
+    "sector": "IT & Tech",
+    "cap_category": "Large Cap",
+    "lot_size": 1500
+  },
+  {
+    "symbol": "YESBANK",
+    "name": "Yes Bank Ltd",
+    "sector": "Banking & Finance",
+    "cap_category": "Mid Cap",
+    "lot_size": 25000
+  },
+  {
+    "symbol": "ZEEL",
+    "name": "Zee Entertainment Enterprises Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Mid Cap",
+    "lot_size": 3000
+  },
+  {
+    "symbol": "ZOMATO",
+    "name": "Zomato Ltd",
+    "sector": "Consumer Discretionary",
+    "cap_category": "Large Cap",
+    "lot_size": 2000
+  },
+  {
+    "symbol": "ZYDUSLIFE",
+    "name": "Zydus Lifesciences Ltd",
+    "sector": "Pharma & Healthcare",
+    "cap_category": "Large Cap",
+    "lot_size": 450
+  }
+]

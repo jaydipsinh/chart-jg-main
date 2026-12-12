@@ -1,421 +1,449 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import React, { useMemo, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
-  Box, Typography, Stack, Chip, Grid, Paper, Divider,
-  Alert, Button, IconButton, Dialog, DialogTitle, DialogContent,
-  TextField, ToggleButtonGroup, ToggleButton, Skeleton, CircularProgress,
-  useTheme,
+  Alert,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  CircularProgress,
+  Divider,
+  Grid,
+  IconButton,
+  Paper,
+  Stack,
+  Tab,
+  Tabs,
+  Typography,
 } from '@mui/material';
 import {
-  ArrowBack, Refresh, Calculate, Dashboard, Analytics, WarningAmber,
-  Verified, TrendingUp, TrendingDown, Security, Speed,
-  CheckCircle, FlashOn, AutoAwesome, Whatshot, School, BarChart,
+  AccountBalance,
+  ArrowBack,
+  CandlestickChart,
+  CheckCircle,
+  EventAvailable,
+  OpenInNew,
+  Refresh,
+  Star,
+  StarBorder,
 } from '@mui/icons-material';
-import { useQuery } from '@tanstack/react-query';
-import { fetchStockDetail } from '../services/api';
-import { StockBriefCard } from '../components/StockBriefCard';
-import { StockReportCard } from '../components/StockReportCard';
-import { OpenInterestProfile } from '../components/OpenInterestProfile';
-import { useSessionClock } from '../hooks/useLiveMarketData';
-import { OFFICIAL_FNO_UNIVERSE, buildSyntheticFOStock } from '../utils/fnoUniverse';
-import type { StockResult } from '../utils/types';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip as RechartsTooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import {
+  addToWatchlist,
+  fetchStockDetail,
+  fetchWatchlist,
+  removeFromWatchlist,
+} from '../services/api';
+import { useAppSelector } from '../store/hooks';
 
-export default function StockDetailPage() {
-  const { symbol } = useParams<{ symbol: string }>();
+const MetricTile: React.FC<{ label: string; value: string; color?: string }> = ({
+  label,
+  value,
+  color,
+}) => (
+  <Paper variant="outlined" sx={{ p: 1.25, borderRadius: 2 }}>
+    <Typography variant="caption" color="text.secondary" fontWeight={700} display="block">
+      {label}
+    </Typography>
+    <Typography fontWeight={800} fontSize={14.5} color={color || 'text.primary'} mt={0.25}>
+      {value}
+    </Typography>
+  </Paper>
+);
+
+const fmt = (val: number | null | undefined, digits = 2, prefix = '', suffix = ''): string =>
+  val == null
+    ? '—'
+    : `${prefix}${val.toLocaleString('en-IN', { maximumFractionDigits: digits })}${suffix}`;
+
+export default function StockDetail() {
+  const { symbol = 'RELIANCE' } = useParams<{ symbol: string }>();
   const navigate = useNavigate();
-  const theme = useTheme();
-  const isDark = theme.palette.mode === 'dark';
+  const queryClient = useQueryClient();
+  const preset = useAppSelector((s) => s.ui.preset);
+  const [tab, setTab] = useState(0);
 
-  const [calcOpen, setCalcOpen] = useState(false);
-  const [lots, setLots] = useState(1);
-  const [tradeType, setTradeType] = useState<'buy' | 'sell'>('buy');
-  const [viewMode, setViewMode] = useState<'brief' | 'full' | 'oi_profile'>('brief');
-
-  // Session clock for IST market hours & auto-polling rate
-  const { refreshMs, isMarketOpen, sessionLabel, dataModeLabel } = useSessionClock();
-  const pollInterval = isMarketOpen ? 5_000 : 300_000;
-
-  const { data: stock, isLoading, error, refetch, isFetching } = useQuery<StockResult>({
-    queryKey: ['stock-detail', symbol, tradeType],
-    queryFn: () => fetchStockDetail(symbol!, tradeType),
-    enabled: Boolean(symbol),
-    refetchInterval: pollInterval,
-    staleTime: 10_000,
-    gcTime: 60_000,
-    retry: 1,
-    placeholderData: (prev) => prev || (symbol ? (() => {
-      const clean = symbol.toUpperCase().replace('.NS', '');
-      const m = OFFICIAL_FNO_UNIVERSE.find(item => item.symbol.toUpperCase() === clean);
-      return m ? buildSyntheticFOStock(m, 0, tradeType) : undefined;
-    })() : undefined),
+  const { data, isLoading, error, refetch, isFetching } = useQuery({
+    queryKey: ['stock-360', symbol, preset],
+    queryFn: () => fetchStockDetail(symbol, preset),
+    staleTime: 60_000,
   });
 
-  const prevPriceRef = useRef<number | null>(null);
-  useEffect(() => {
-    if (import.meta.env.DEV && stock) {
-      prevPriceRef.current = stock.current_price ?? null;
-    }
-  }, [stock]);
+  const { data: wlData } = useQuery({
+    queryKey: ['watchlist-symbols'],
+    queryFn: () => fetchWatchlist(preset),
+  });
 
-  const isDelayed = useMemo(() => {
-    if (!isMarketOpen || !stock?.scanned_at) return false;
-    try {
-      const scannedTime = new Date(stock.scanned_at).getTime();
-      const ageSec = (Date.now() - scannedTime) / 1000;
-      return ageSec > 360;
-    } catch {
-      return false;
-    }
-  }, [isMarketOpen, stock?.scanned_at]);
+  const isWatchlisted = useMemo(
+    () => new Set(wlData?.symbols || []).has(symbol.toUpperCase()),
+    [wlData, symbol],
+  );
 
-  // ── Dynamic Buy on Dip (Accumulation) Calculation ──
-  const dipBuyData = useMemo(() => {
-    if (!stock) return null;
-    const price = stock.current_price || 0;
-    const support1 = stock.support1 || (price * 0.978);
-    const support2 = stock.support2 || (price * 0.952);
-    const target23Month = stock.target2 || (price * 1.185);
-    const invalidationSL = stock.stop_loss || (support1 * 0.976);
-    const rsi = stock.rsi || 48;
-    const score = stock.score || 78;
+  const watchMut = useMutation({
+    mutationFn: async () => {
+      if (isWatchlisted) await removeFromWatchlist(symbol);
+      else await addToWatchlist(symbol);
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['watchlist-symbols'] }),
+  });
 
-    const distToSupportPct = Math.abs(((price - support1) / price) * 100);
-    const upsidePct = (((target23Month - price) / price) * 100).toFixed(1);
-    const slPct = (((price - invalidationSL) / price) * 100).toFixed(1);
-    const riskReward = ((target23Month - price) / Math.max(1, price - invalidationSL)).toFixed(1);
-
-    const isNearSupport = distToSupportPct <= 4.8;
-    const isHealthyPullback = rsi >= 32 && rsi <= 58;
-    const hasGoodFundamentals = score >= 60;
-
-    return {
-      price,
-      support1,
-      support2,
-      target23Month,
-      invalidationSL,
-      distToSupportPct: distToSupportPct.toFixed(1),
-      upsidePct,
-      slPct,
-      riskReward,
-      isNearSupport,
-      isHealthyPullback,
-      hasGoodFundamentals,
-      accumulateLow: (support1 * 1.002).toFixed(1),
-      accumulateHigh: (price * 1.01).toFixed(1),
-    };
-  }, [stock]);
-
-  if (isLoading && !stock) {
+  if (isLoading) {
     return (
-      <Box sx={{ p: { xs: 2, md: 4 }, maxWidth: 1200, mx: 'auto' }}>
-        <Stack spacing={2}>
-          <Skeleton variant="rectangular" height={40} width={200} />
-          <Skeleton variant="rectangular" height={160} borderRadius={3} />
-          <Skeleton variant="rectangular" height={220} borderRadius={3} />
-          <Skeleton variant="rectangular" height={400} borderRadius={3} />
-        </Stack>
+      <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
+        <CircularProgress />
       </Box>
     );
   }
 
-  if (error && !stock) {
+  if (error || !data) {
     return (
-      <Box sx={{ p: 4, maxWidth: 600, mx: 'auto', textAlign: 'center' }}>
+      <Box sx={{ p: 3 }}>
         <Alert severity="error" sx={{ mb: 2 }}>
-          {(error as Error).message || 'Failed to fetch live stock data'}
+          {(error as Error)?.message || `Failed to load 360° stock details for ${symbol}.`}
         </Alert>
-        <Button variant="contained" startIcon={<Refresh />} onClick={() => refetch()}>
-          Retry Live Fetch
+        <Button startIcon={<ArrowBack />} onClick={() => navigate(-1)}>
+          Go Back
         </Button>
       </Box>
     );
   }
 
-  if (!stock) return null;
-
-  const price = stock.current_price || 0;
-  const entry = stock.entry_price || price;
-  const t1 = stock.target1 || (price * 1.04);
+  const { meta, priority_score, technical: t, fundamental: f, events_news: ev, candles } = data;
 
   return (
-    <Box sx={{ p: { xs: 1, sm: 2, md: 2.5 }, width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}>
-      {/* Delayed Data Warning Banner */}
-      {isDelayed && (
-        <Alert severity="warning" icon={<WarningAmber />} sx={{ mb: 2, fontWeight: 700 }}>
-          ⚠️ Live data delayed (API timestamp is older than 60s) — Retrying live stream...
-        </Alert>
-      )}
-
-      {/* Navigation & View Mode Toggle Bar */}
-      <Stack direction="row" spacing={1.5} alignItems="center" mb={2} flexWrap="wrap" gap={1}>
-        <Button startIcon={<ArrowBack />} variant="outlined" size="small" onClick={() => navigate(-1)} sx={{ fontWeight: 700 }}>
-          Back
+    <Box>
+      {/* Top Action Bar */}
+      <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
+        <Button startIcon={<ArrowBack />} onClick={() => navigate(-1)} variant="text">
+          Back to Screener
         </Button>
-
-        {/* Trade Direction Switcher */}
-        <ToggleButtonGroup
-          value={tradeType}
-          exclusive
-          onChange={(_, val) => val && setTradeType(val)}
-          size="small"
-        >
-          <ToggleButton value="buy" sx={{ fontWeight: 800, color: 'success.main', '&.Mui-selected': { bgcolor: 'success.main', color: 'common.white' } }}>
-            🟢 BEST BUY (LONG)
-          </ToggleButton>
-          <ToggleButton value="sell" sx={{ fontWeight: 800, color: 'error.main', '&.Mui-selected': { bgcolor: 'error.main', color: 'common.white' } }}>
-            🔴 BEST SELL (SHORT)
-          </ToggleButton>
-        </ToggleButtonGroup>
-
-        {/* Card View Switcher */}
-        <ToggleButtonGroup
-          value={viewMode}
-          exclusive
-          onChange={(_, val) => val && setViewMode(val)}
-          size="small"
-        >
-          <ToggleButton value="brief" sx={{ fontWeight: 800 }}>
-            📊 BRIEF CARD
-          </ToggleButton>
-          <ToggleButton value="full" sx={{ fontWeight: 800 }}>
-            🏆 FULL BLOOMBERG REPORT
-          </ToggleButton>
-          <ToggleButton value="oi_profile" sx={{ fontWeight: 800, color: '#0284c7', '&.Mui-selected': { bgcolor: '#0284c7', color: '#ffffff' } }}>
-            📊 ANGEL BROKING OI PROFILE
-          </ToggleButton>
-        </ToggleButtonGroup>
-
-        <Box flex={1} />
-
-        {isFetching && <CircularProgress size={16} sx={{ mr: 1 }} />}
-
-        <Button startIcon={<Calculate />} variant="contained" size="small" color="primary" onClick={() => setCalcOpen(true)} sx={{ fontWeight: 700 }}>
-          Trade Calc
+        <Button startIcon={<Refresh />} onClick={() => refetch()} disabled={isFetching} variant="outlined" size="small">
+          Refresh Live Data
         </Button>
-        <IconButton size="small" onClick={() => refetch()} title="Refresh live stock quote">
-          <Refresh fontSize="small" />
-        </IconButton>
       </Stack>
 
-      {/* ══════════════════════════════════════════════════════════════════════
-          DYNAMIC BUY ON DIP (ACCUMULATE) MATRIX — VIBRANT BLUE BACKGROUND
-         ══════════════════════════════════════════════════════════════════════ */}
-      {dipBuyData && (
-        <Paper
-          elevation={0}
-          sx={{
-            p: { xs: 2, sm: 2.5 },
-            mb: 2.5,
-            borderRadius: 3.5,
-            background: isDark
-              ? 'linear-gradient(135deg, rgba(2,132,199,0.22) 0%, rgba(14,165,233,0.15) 50%, rgba(56,189,248,0.25) 100%)'
-              : 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #e0f7fa 100%)',
-            border: '2px solid',
-            borderColor: '#0284c7',
-            boxShadow: isDark
-              ? '0 8px 32px rgba(2,132,199,0.35)'
-              : '0 8px 32px rgba(2,132,199,0.15)',
-          }}
-        >
-          {/* Header Row */}
-          <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} gap={1.5} mb={2}>
+      {/* Hero Summary Card */}
+      <Paper sx={{ p: 2.5, mb: 2.5, borderRadius: 3 }}>
+        <Grid container spacing={2} alignItems="center">
+          <Grid item xs={12} md={6}>
             <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap">
-              <Chip
-                icon={<FlashOn sx={{ fontSize: 16, color: '#ffffff !important' }} />}
-                label="🔵 DYNAMIC BUY ON DIP (ACCUMULATE)"
-                sx={{
-                  fontWeight: 900,
-                  fontSize: '0.78rem',
-                  height: 28,
-                  bgcolor: '#0284c7',
-                  color: '#ffffff',
-                  boxShadow: '0 4px 14px rgba(2,132,199,0.4)',
-                }}
-              />
-              <Chip
-                label="2–3 MONTH SWING REBOUND"
-                size="small"
-                sx={{ fontWeight: 800, fontSize: '0.68rem', bgcolor: 'rgba(2,132,199,0.15)', color: isDark ? '#38bdf8' : '#0369a1' }}
-              />
-              <Chip
-                icon={<Verified sx={{ fontSize: 14 }} />}
-                label={`Near Support: ${dipBuyData.distToSupportPct}%`}
-                size="small"
-                sx={{ fontWeight: 800, fontSize: '0.68rem', bgcolor: 'rgba(0,230,118,0.15)', color: '#00e676' }}
-              />
+              <Typography variant="h4" fontWeight={900}>
+                {meta.symbol}
+              </Typography>
+              <IconButton onClick={() => watchMut.mutate()} color={isWatchlisted ? 'warning' : 'default'}>
+                {isWatchlisted ? <Star /> : <StarBorder />}
+              </IconButton>
+              <Chip label={meta.sector} size="small" variant="outlined" />
+              <Chip label={meta.cap_category} size="small" variant="outlined" />
+              {meta.fo_eligible && (
+                <Chip
+                  label={`F&O • Lot ${meta.lot_size?.toLocaleString('en-IN')}`}
+                  size="small"
+                  color="info"
+                  sx={{ fontWeight: 800 }}
+                />
+              )}
             </Stack>
-
-            <Typography variant="caption" fontWeight={800} color={isDark ? '#38bdf8' : '#0369a1'}>
-              Multi-Factor Score: {stock.score || 78}/100 • 60–90 Day High Conviction
+            <Typography variant="body1" color="text.secondary" mt={0.5}>
+              {meta.name}
             </Typography>
-          </Stack>
 
-          {/* 4 Quantitative Dip Metrics */}
-          <Grid container spacing={1.5} mb={2}>
-            {/* Metric 1: Prime Accumulation Zone */}
-            <Grid item xs={6} sm={3}>
-              <Box
-                sx={{
-                  p: 1.5,
-                  borderRadius: 2.5,
-                  bgcolor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(255,255,255,0.85)',
-                  border: '1.5px solid',
-                  borderColor: 'rgba(2,132,199,0.4)',
-                  textAlign: 'center',
-                }}
+            <Stack direction="row" alignItems="baseline" spacing={1.5} mt={1.5}>
+              <Typography variant="h4" fontWeight={900}>
+                {fmt(t.current_price, 2, '₹')}
+              </Typography>
+              <Typography
+                variant="h6"
+                fontWeight={800}
+                color={(t.change_pct ?? 0) >= 0 ? 'success.main' : 'error.main'}
               >
-                <Typography sx={{ fontSize: '0.68rem', fontWeight: 800, color: 'text.secondary', textTransform: 'uppercase' }}>
-                  🎯 Accumulation Buy Zone
-                </Typography>
-                <Typography sx={{ fontSize: '1.05rem', fontWeight: 900, color: '#0284c7', mt: 0.3 }}>
-                  ₹{dipBuyData.accumulateLow} – ₹{dipBuyData.accumulateHigh}
-                </Typography>
-                <Typography variant="caption" color="text.secondary" fontWeight={700} display="block" mt={0.2}>
-                  Near S1 / 50 EMA
-                </Typography>
-              </Box>
-            </Grid>
-
-            {/* Metric 2: 2 to 3 Month Rebound Target */}
-            <Grid item xs={6} sm={3}>
-              <Box
-                sx={{
-                  p: 1.5,
-                  borderRadius: 2.5,
-                  bgcolor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(255,255,255,0.85)',
-                  border: '1.5px solid',
-                  borderColor: 'rgba(0,230,118,0.4)',
-                  textAlign: 'center',
-                }}
-              >
-                <Typography sx={{ fontSize: '0.68rem', fontWeight: 800, color: 'text.secondary', textTransform: 'uppercase' }}>
-                  📈 2–3 Month Target
-                </Typography>
-                <Typography sx={{ fontSize: '1.05rem', fontWeight: 900, color: '#00e676', mt: 0.3 }}>
-                  ₹{dipBuyData.target23Month.toFixed(1)}
-                </Typography>
-                <Typography variant="caption" color="success.main" fontWeight={800} display="block" mt={0.2}>
-                  +{dipBuyData.upsidePct}% Rebound Potential
-                </Typography>
-              </Box>
-            </Grid>
-
-            {/* Metric 3: Strict Invalidation Stop Loss */}
-            <Grid item xs={6} sm={3}>
-              <Box
-                sx={{
-                  p: 1.5,
-                  borderRadius: 2.5,
-                  bgcolor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(255,255,255,0.85)',
-                  border: '1.5px solid',
-                  borderColor: 'rgba(255,23,68,0.4)',
-                  textAlign: 'center',
-                }}
-              >
-                <Typography sx={{ fontSize: '0.68rem', fontWeight: 800, color: 'text.secondary', textTransform: 'uppercase' }}>
-                  🛡️ Invalidation Stop Loss
-                </Typography>
-                <Typography sx={{ fontSize: '1.05rem', fontWeight: 900, color: '#ff1744', mt: 0.3 }}>
-                  ₹{dipBuyData.invalidationSL.toFixed(1)}
-                </Typography>
-                <Typography variant="caption" color="error.main" fontWeight={800} display="block" mt={0.2}>
-                  -{dipBuyData.slPct}% Strict Risk Level
-                </Typography>
-              </Box>
-            </Grid>
-
-            {/* Metric 4: Risk to Reward Ratio */}
-            <Grid item xs={6} sm={3}>
-              <Box
-                sx={{
-                  p: 1.5,
-                  borderRadius: 2.5,
-                  bgcolor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(255,255,255,0.85)',
-                  border: '1.5px solid',
-                  borderColor: 'rgba(255,214,0,0.4)',
-                  textAlign: 'center',
-                }}
-              >
-                <Typography sx={{ fontSize: '0.68rem', fontWeight: 800, color: 'text.secondary', textTransform: 'uppercase' }}>
-                  ⚖️ Risk : Reward Ratio
-                </Typography>
-                <Typography sx={{ fontSize: '1.05rem', fontWeight: 900, color: '#ffd600', mt: 0.3 }}>
-                  1 : {dipBuyData.riskReward} R:R
-                </Typography>
-                <Typography variant="caption" color="text.secondary" fontWeight={800} display="block" mt={0.2}>
-                  Institutional Grade Setup
-                </Typography>
-              </Box>
-            </Grid>
+                {t.change != null ? `${t.change >= 0 ? '+' : ''}${t.change.toFixed(2)}` : '—'} (
+                {t.change_pct != null ? `${t.change_pct >= 0 ? '+' : ''}${t.change_pct.toFixed(2)}%` : '—'})
+              </Typography>
+              <Chip label={`Source: ${t.price_source || 'yfinance'}`} size="small" variant="outlined" />
+            </Stack>
           </Grid>
 
-          {/* Dynamic Technical & Fundamental Rationale */}
-          <Paper
-            sx={{
-              p: 1.5,
-              borderRadius: 2.5,
-              bgcolor: isDark ? 'rgba(0,0,0,0.25)' : 'rgba(255,255,255,0.6)',
-              border: '1px solid',
-              borderColor: 'rgba(2,132,199,0.3)',
-            }}
-          >
-            <Typography variant="caption" fontWeight={900} color={isDark ? '#38bdf8' : '#0369a1'} textTransform="uppercase" display="block" mb={0.6}>
-              💡 Dynamic Buy on Dip Rationale &amp; Catalyst Checklist:
-            </Typography>
-            <Grid container spacing={1}>
-              <Grid item xs={12} md={4}>
-                <Typography variant="caption" fontWeight={700} color="text.secondary" display="block">
-                  ✓ <b>Near Major Demand Floor:</b> Trading within {dipBuyData.distToSupportPct}% of S1 / 50 EMA support (₹{dipBuyData.support1.toFixed(1)}).
-                </Typography>
+          <Grid item xs={12} md={6}>
+            <Grid container spacing={1.25}>
+              <Grid item xs={6} sm={3}>
+                <Paper variant="outlined" sx={{ p: 1.25, textAlign: 'center', borderColor: 'primary.main' }}>
+                  <Typography variant="caption" fontWeight={800} color="text.secondary">
+                    PRIORITY
+                  </Typography>
+                  <Typography variant="h5" fontWeight={900} color="primary.main">
+                    {priority_score != null ? priority_score.toFixed(0) : '—'}
+                  </Typography>
+                </Paper>
               </Grid>
-              <Grid item xs={12} md={4}>
-                <Typography variant="caption" fontWeight={700} color="text.secondary" display="block">
-                  ✓ <b>Multi-Factor Stability:</b> Strong AI ranking ({stock.score || 78}/100) with solid institutional holding and high delivery volume.
-                </Typography>
+              <Grid item xs={6} sm={3}>
+                <Paper variant="outlined" sx={{ p: 1.25, textAlign: 'center' }}>
+                  <Typography variant="caption" fontWeight={800} color="text.secondary">
+                    TECHNICAL
+                  </Typography>
+                  <Typography variant="h5" fontWeight={900} color="success.main">
+                    {t.technical_score ?? '—'}
+                  </Typography>
+                </Paper>
               </Grid>
-              <Grid item xs={12} md={4}>
-                <Typography variant="caption" fontWeight={700} color="text.secondary" display="block">
-                  ✓ <b>2–3 Month Rebound Projection:</b> Target range ₹{dipBuyData.target23Month.toFixed(1)} (+{dipBuyData.upsidePct}%) with favorable 1:{dipBuyData.riskReward} R:R.
-                </Typography>
+              <Grid item xs={6} sm={3}>
+                <Paper variant="outlined" sx={{ p: 1.25, textAlign: 'center' }}>
+                  <Typography variant="caption" fontWeight={800} color="text.secondary">
+                    FUNDAMENTAL
+                  </Typography>
+                  <Typography variant="h5" fontWeight={900} color="info.main">
+                    {f.fundamental_score ?? '—'}
+                  </Typography>
+                </Paper>
+              </Grid>
+              <Grid item xs={6} sm={3}>
+                <Paper variant="outlined" sx={{ p: 1.25, textAlign: 'center' }}>
+                  <Typography variant="caption" fontWeight={800} color="text.secondary">
+                    EVENT/NEWS
+                  </Typography>
+                  <Typography variant="h5" fontWeight={900} color="warning.main">
+                    {ev.event_score ?? '—'}
+                  </Typography>
+                </Paper>
               </Grid>
             </Grid>
+          </Grid>
+        </Grid>
+      </Paper>
+
+      {/* 3-Pillar Navigation Tabs */}
+      <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ mb: 2 }}>
+        <Tab icon={<CandlestickChart />} iconPosition="start" label="1. Technical & Price Chart" sx={{ fontWeight: 800 }} />
+        <Tab icon={<AccountBalance />} iconPosition="start" label="2. Fundamentals & Valuation" sx={{ fontWeight: 800 }} />
+        <Tab
+          icon={<EventAvailable />}
+          iconPosition="start"
+          label={`3. Events & News (${ev.events_list?.length || 0})`}
+          sx={{ fontWeight: 800 }}
+        />
+      </Tabs>
+
+      {/* TAB 0: TECHNICAL */}
+      {tab === 0 && (
+        <Stack spacing={2.5}>
+          {candles.length > 0 && (
+            <Paper sx={{ p: 2, borderRadius: 2.5 }}>
+              <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
+                <Typography fontWeight={800}>90-Session Price Action ({meta.symbol}.NS)</Typography>
+                <Chip
+                  label={t.signal || 'NO DATA'}
+                  color={t.signal?.includes('BUY') ? 'success' : t.signal === 'SELL' ? 'error' : 'default'}
+                  size="small"
+                  sx={{ fontWeight: 900 }}
+                />
+              </Stack>
+              <Box sx={{ width: '100%', height: 280 }}>
+                <ResponsiveContainer>
+                  <AreaChart data={candles}>
+                    <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
+                    <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={25} />
+                    <YAxis domain={['auto', 'auto']} tick={{ fontSize: 11 }} />
+                    <RechartsTooltip />
+                    <Area type="monotone" dataKey="close" stroke="#00b0ff" fill="#00b0ff" fillOpacity={0.18} strokeWidth={2} />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </Box>
+            </Paper>
+          )}
+
+          <Paper sx={{ p: 2, borderRadius: 2.5 }}>
+            <Typography fontWeight={800} mb={1.5}>
+              Technical Indicators, Targets & Risk Levels
+            </Typography>
+            <Grid container spacing={1.5}>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="Signal" value={t.signal || '—'} color="primary.main" /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="RSI (14)" value={fmt(t.rsi, 1)} /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="ADX (14)" value={fmt(t.adx, 1)} /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="MACD" value={fmt(t.macd, 2)} /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="MACD Hist" value={fmt(t.macd_hist, 2)} /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="Supertrend" value={t.supertrend || '—'} /></Grid>
+
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="EMA 20" value={fmt(t.ema20, 2, '₹')} /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="EMA 50" value={fmt(t.ema50, 2, '₹')} /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="EMA 200" value={fmt(t.ema200, 2, '₹')} /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="VWAP (20D)" value={fmt(t.vwap, 2, '₹')} /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="Volume Ratio" value={fmt(t.volume_ratio, 2, '', 'x')} /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="ATR (14)" value={fmt(t.atr, 2)} /></Grid>
+
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="Support (S1)" value={fmt(t.support_1, 2, '₹')} /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="Resistance (R1)" value={fmt(t.resistance_1, 2, '₹')} /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="Target Price" value={fmt(t.target_price, 2, '₹')} color="success.main" /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="Stop Loss" value={fmt(t.stop_loss, 2, '₹')} color="error.main" /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="52W High" value={fmt(t.high_52w, 2, '₹')} /></Grid>
+              <Grid item xs={6} sm={3} md={2}><MetricTile label="52W Low" value={fmt(t.low_52w, 2, '₹')} /></Grid>
+            </Grid>
+
+            {meta.fo_eligible && (
+              <>
+                <Divider sx={{ my: 2 }} />
+                <Typography fontWeight={800} mb={1.25}>
+                  Futures & Options Specifications
+                </Typography>
+                <Grid container spacing={1.5}>
+                  <Grid item xs={6} sm={3} md={2}><MetricTile label="Future Price" value={fmt(t.future_price, 2, '₹')} /></Grid>
+                  <Grid item xs={6} sm={3} md={2}><MetricTile label="Basis %" value={fmt(t.basis_pct, 2, '', '%')} /></Grid>
+                  <Grid item xs={6} sm={3} md={2}><MetricTile label="Lot Size" value={fmt(meta.lot_size, 0)} /></Grid>
+                  <Grid item xs={6} sm={3} md={2}><MetricTile label="Contract Value" value={fmt(t.lot_value, 0, '₹')} /></Grid>
+                  <Grid item xs={6} sm={3} md={2}><MetricTile label="Margin (20%)" value={fmt(t.est_margin, 0, '₹')} /></Grid>
+                  <Grid item xs={6} sm={3} md={2}><MetricTile label="OI Signal" value={t.oi_signal || '—'} /></Grid>
+                </Grid>
+              </>
+            )}
+
+            <Divider sx={{ my: 2 }} />
+            <Typography fontWeight={800} mb={1}>
+              Technical Score Breakdown ({t.technical_score ?? '—'}/100)
+            </Typography>
+            <Stack spacing={0.75}>
+              {(t.technical_reasons || []).map((r, i) => (
+                <Stack key={i} direction="row" spacing={1} alignItems="center">
+                  <CheckCircle color="success" sx={{ fontSize: 16 }} />
+                  <Typography variant="body2">{r}</Typography>
+                </Stack>
+              ))}
+            </Stack>
           </Paper>
-        </Paper>
+        </Stack>
       )}
 
-      {/* RENDER SELECTED CARD VIEW */}
-      {viewMode === 'brief' && (
-        <StockBriefCard stock={stock} onOpenCalculator={() => setCalcOpen(true)} />
-      )}
-      {viewMode === 'full' && (
-        <StockReportCard stock={stock} />
-      )}
-      {viewMode === 'oi_profile' && (
-        <Paper sx={{ p: 2.5, borderRadius: 3, border: '1px solid', borderColor: 'divider' }}>
-          <Typography variant="h6" fontWeight={900} mb={1.5}>
-            ⚡ Detailed Open Interest &amp; Derivatives Breakdown
-          </Typography>
-          <StockBriefCard stock={stock} onOpenCalculator={() => setCalcOpen(true)} />
-        </Paper>
-      )}
-
-      {/* Trade Calculator Modal */}
-      <Dialog open={calcOpen} onClose={() => setCalcOpen(false)} maxWidth="xs" fullWidth>
-        <DialogTitle sx={{ fontWeight: 800 }}>F&O Position Size Calculator</DialogTitle>
-        <DialogContent>
-          <Stack spacing={2} mt={1}>
-            <TextField label="Stock Price" value={`₹${price.toFixed(2)}`} disabled fullWidth />
-            <TextField label="Lot Size" value={stock.lot_size || (stock.symbol === 'TATASTEEL' ? 2750 : 2500)} disabled fullWidth />
-            <TextField label="Number of Lots" type="number" value={lots} onChange={(e) => setLots(Math.max(1, Number(e.target.value)))} fullWidth />
-            <Divider />
-            <Stack direction="row" justifyContent="space-between"><Typography variant="body2">Total Shares:</Typography><Typography variant="body2" fontWeight={800}>{(stock.lot_size || (stock.symbol === 'TATASTEEL' ? 2750 : 2500)) * lots}</Typography></Stack>
-            <Stack direction="row" justifyContent="space-between"><Typography variant="body2">Total Exposure Value:</Typography><Typography variant="body2" fontWeight={800}>₹{((stock.lot_size || (stock.symbol === 'TATASTEEL' ? 2750 : 2500)) * lots * price).toLocaleString('en-IN')}</Typography></Stack>
-            <Stack direction="row" justifyContent="space-between"><Typography variant="body2">Approx Margin Required:</Typography><Typography variant="body2" fontWeight={800} color="primary.main">₹{(((stock.lot_size || (stock.symbol === 'TATASTEEL' ? 2750 : 2500)) * lots * price) * 0.20).toLocaleString('en-IN')}</Typography></Stack>
-            <Stack direction="row" justifyContent="space-between"><Typography variant="body2">Target 1 Profit (+7.6%):</Typography><Typography variant="body2" fontWeight={800} color="success.main">₹{(((t1 - entry) * (stock.lot_size || (stock.symbol === 'TATASTEEL' ? 2750 : 2500)) * lots)).toLocaleString('en-IN')}</Typography></Stack>
+      {/* TAB 1: FUNDAMENTAL */}
+      {tab === 1 && (
+        <Paper sx={{ p: 2.5, borderRadius: 2.5 }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
+            <Box>
+              <Typography fontWeight={800} fontSize={16}>
+                Fundamental & Financial Health ({f.fundamental_grade || 'N/A'})
+              </Typography>
+              <Typography variant="caption" color="text.secondary">
+                Real metrics sourced via Yahoo Finance financial statements ({f.fundamental_source})
+              </Typography>
+            </Box>
+            <Chip
+              label={`Score: ${f.fundamental_score ?? '—'} / 100`}
+              color="info"
+              sx={{ fontWeight: 900 }}
+            />
           </Stack>
-        </DialogContent>
-      </Dialog>
+
+          <Grid container spacing={1.5} mb={2.5}>
+            <Grid item xs={6} sm={3} md={2}><MetricTile label="Market Cap" value={fmt(f.market_cap_cr, 0, '₹', ' Cr')} /></Grid>
+            <Grid item xs={6} sm={3} md={2}><MetricTile label="P/E Ratio" value={fmt(f.pe_ratio, 2, '', 'x')} /></Grid>
+            <Grid item xs={6} sm={3} md={2}><MetricTile label="P/B Ratio" value={fmt(f.pb_ratio, 2, '', 'x')} /></Grid>
+            <Grid item xs={6} sm={3} md={2}><MetricTile label="ROE %" value={fmt(f.roe_pct, 1, '', '%')} /></Grid>
+            <Grid item xs={6} sm={3} md={2}><MetricTile label="ROA %" value={fmt(f.roa_pct, 1, '', '%')} /></Grid>
+            <Grid item xs={6} sm={3} md={2}><MetricTile label="Op Margin %" value={fmt(f.op_margin_pct, 1, '', '%')} /></Grid>
+
+            <Grid item xs={6} sm={3} md={2}><MetricTile label="Debt / Equity" value={fmt(f.debt_to_equity, 2)} /></Grid>
+            <Grid item xs={6} sm={3} md={2}><MetricTile label="Sales Growth" value={fmt(f.sales_growth_pct, 1, '', '%')} /></Grid>
+            <Grid item xs={6} sm={3} md={2}><MetricTile label="Profit Growth" value={fmt(f.profit_growth_pct, 1, '', '%')} /></Grid>
+            <Grid item xs={6} sm={3} md={2}><MetricTile label="EPS (TTM)" value={fmt(f.eps, 2, '₹')} /></Grid>
+            <Grid item xs={6} sm={3} md={2}><MetricTile label="Book Value" value={fmt(f.book_value, 2, '₹')} /></Grid>
+            <Grid item xs={6} sm={3} md={2}><MetricTile label="Dividend Yield" value={fmt(f.dividend_yield_pct, 2, '', '%')} /></Grid>
+
+            <Grid item xs={6} sm={3}><MetricTile label="Promoter / Insider Holding" value={fmt(f.promoter_holding_pct, 1, '', '%')} /></Grid>
+            <Grid item xs={6} sm={3}><MetricTile label="Institutional Holding" value={fmt(f.inst_holding_pct, 1, '', '%')} /></Grid>
+          </Grid>
+
+          <Divider sx={{ my: 2 }} />
+          <Typography fontWeight={800} mb={1}>
+            Key Fundamental Takeaways
+          </Typography>
+          <Stack spacing={0.75}>
+            {(f.fundamental_reasons || []).map((r, i) => (
+              <Stack key={i} direction="row" spacing={1} alignItems="center">
+                <CheckCircle color="info" sx={{ fontSize: 16 }} />
+                <Typography variant="body2">{r}</Typography>
+              </Stack>
+            ))}
+          </Stack>
+        </Paper>
+      )}
+
+      {/* TAB 2: EVENTS & NEWS */}
+      {tab === 2 && (
+        <Paper sx={{ p: 2.5, borderRadius: 2.5 }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2} flexWrap="wrap" gap={1}>
+            <Box>
+              <Typography fontWeight={800} fontSize={16}>
+                Latest Events, Results & Financial News ({meta.symbol})
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Primary Catalyst: {ev.event_category} — {ev.latest_event_headline}
+              </Typography>
+            </Box>
+            <Stack direction="row" spacing={1}>
+              <Chip
+                label={ev.event_sentiment}
+                color={ev.event_sentiment === 'POSITIVE' ? 'success' : ev.event_sentiment === 'NEGATIVE' ? 'error' : 'default'}
+                sx={{ fontWeight: 900 }}
+              />
+              <Chip label={`Event Score: ${ev.event_score ?? '—'}/100`} color="warning" sx={{ fontWeight: 900 }} />
+            </Stack>
+          </Stack>
+
+          <Stack spacing={1.5}>
+            {(!ev.events_list || ev.events_list.length === 0) ? (
+              <Alert severity="info">No recent breaking corporate announcements or news found for {meta.symbol}.</Alert>
+            ) : (
+              ev.events_list.map((art, i) => (
+                <Card key={i} variant="outlined" sx={{ borderRadius: 2 }}>
+                  <CardContent sx={{ py: 1.5, '&:last-child': { pb: 1.5 } }}>
+                    <Stack direction="row" justifyContent="space-between" alignItems="center" mb={0.5} flexWrap="wrap" gap={0.5}>
+                      <Stack direction="row" spacing={0.75}>
+                        <Chip
+                          label={art.sentiment}
+                          size="small"
+                          color={art.sentiment === 'POSITIVE' ? 'success' : art.sentiment === 'NEGATIVE' ? 'error' : 'default'}
+                          sx={{ height: 18, fontSize: 10, fontWeight: 800 }}
+                        />
+                        <Chip label={art.category} size="small" variant="outlined" sx={{ height: 18, fontSize: 10 }} />
+                      </Stack>
+                      <Typography variant="caption" color="text.secondary">
+                        {art.published_at || 'Recent'}
+                      </Typography>
+                    </Stack>
+
+                    <Typography fontWeight={800} fontSize={14}>
+                      {art.headline}
+                    </Typography>
+                    {art.details && (
+                      <Typography variant="body2" color="text.secondary" mt={0.5}>
+                        {art.details}
+                      </Typography>
+                    )}
+
+                    <Stack direction="row" justifyContent="space-between" alignItems="center" mt={1}>
+                      <Typography variant="caption" color="text.disabled">
+                        {art.publisher} ({art.source})
+                      </Typography>
+                      {art.url && (
+                        <Button size="small" href={art.url} target="_blank" rel="noreferrer" endIcon={<OpenInNew sx={{ fontSize: 13 }} />}>
+                          Read Source
+                        </Button>
+                      )}
+                    </Stack>
+                  </CardContent>
+                </Card>
+              ))
+            )}
+          </Stack>
+        </Paper>
+      )}
     </Box>
   );
 }

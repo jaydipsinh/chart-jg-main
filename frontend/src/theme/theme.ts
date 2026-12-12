@@ -264,12 +264,12 @@ const components = {
         letterSpacing: 0.8,
         borderBottom: `2px solid ${C.borderBright}`,
       },
-      stickyHeader: {
+      stickyHeader: ({ theme }: any) => ({
         backgroundImage: 'none',
-        backgroundColor: mode === 'dark' ? '#0f172a' : '#f8faff',
+        backgroundColor: theme.palette.mode === 'dark' ? '#0f172a' : '#f8faff',
         zIndex: 10,
-        boxShadow: mode === 'dark' ? '0 2px 6px rgba(0,0,0,0.5)' : '0 2px 6px rgba(0,0,0,0.06)',
-      },
+        boxShadow: theme.palette.mode === 'dark' ? '0 2px 6px rgba(0,0,0,0.5)' : '0 2px 6px rgba(0,0,0,0.06)',
+      }),
     },
   },
 
