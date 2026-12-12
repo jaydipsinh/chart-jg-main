@@ -40,8 +40,8 @@ export default function Settings() {
             <TextField
               fullWidth
               size="small"
-              label="Custom Railway API URL (leave blank for default proxy)"
-              placeholder="https://brave-success-production-6aea.up.railway.app/api"
+              label="Custom Railway API URL (leave blank for built-in Vercel /api)"
+              placeholder="https://your-railway-app.up.railway.app/api"
               value={apiUrl}
               onChange={(e) => setApiUrl(e.target.value)}
               sx={{ mb: 1.5 }}

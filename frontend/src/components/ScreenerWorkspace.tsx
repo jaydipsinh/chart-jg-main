@@ -61,7 +61,7 @@ export const ScreenerWorkspace: React.FC<ScreenerWorkspaceProps> = ({
   const [signal, setSignal] = useState('ALL');
   const [sentiment, setSentiment] = useState('ALL');
   const [page, setPage] = useState(1);
-  const [rowsPerPage, setRowsPerPage] = useState(50);
+  const [rowsPerPage, setRowsPerPage] = useState(25);
 
   useEffect(() => {
     const t = setTimeout(() => {

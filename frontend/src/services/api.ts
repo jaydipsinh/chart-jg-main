@@ -20,12 +20,7 @@ export const getApiBaseUrl = (): string => {
       return trimmed;
     }
   }
-  return (
-    import.meta.env.VITE_API_URL ||
-    (import.meta.env.MODE === 'development'
-      ? '/api'
-      : 'https://brave-success-production-6aea.up.railway.app/api')
-  );
+  return import.meta.env.VITE_API_URL || '/api';
 };
 
 export const api = axios.create({
