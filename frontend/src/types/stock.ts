@@ -1,5 +1,5 @@
 export type UniverseType = 'futures' | 'all';
-export type PillarType = 'all' | 'technical' | 'fundamental' | 'events';
+export type PillarType = 'all' | 'master_300' | 'technical' | 'fundamental' | 'events';
 export type PriorityPreset = 'balanced' | 'technical_first' | 'fundamental_first' | 'event_driven';
 
 export interface SortCriterion {
@@ -16,8 +16,9 @@ export interface StockItem {
   fo_eligible: boolean;
   lot_size: number | null;
 
-  // Composite Priority
+  // Composite Priority & Merged 300-Pt Score
   priority_score: number | null;
+  total_points: number | null;
 
   // Technical Pillar
   price_available: boolean;
@@ -162,6 +163,7 @@ export interface StockDetailResponse {
     lot_size: number | null;
   };
   priority_score: number | null;
+  total_points: number | null;
   preset: PriorityPreset;
   technical: Partial<StockItem> & { technical_score: number | null; technical_reasons: string[] };
   fundamental: Partial<StockItem> & { fundamental_score: number | null; fundamental_grade: string; fundamental_reasons: string[] };

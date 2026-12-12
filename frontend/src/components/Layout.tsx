@@ -115,7 +115,11 @@ export const Layout: React.FC<LayoutProps> = ({ children, themeMode, onToggleThe
   const navGroups = [
     {
       title: 'Core Screener',
-      items: [{ label: 'Priority Dashboard', path: '/', icon: <DashboardIcon /> }],
+      items: [
+        { label: 'Priority Dashboard', path: '/', icon: <DashboardIcon /> },
+        { label: '300-Pt Master Listing', path: '/master-300', icon: <Analytics />, badge: '300 PT' },
+        { label: 'Cover-All Terminal', path: '/cover-all', icon: <GridView />, badge: 'ALL-IN-1' },
+      ],
     },
     {
       title: '2 Universe Options',

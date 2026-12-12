@@ -9,6 +9,7 @@ WEIGHT_PRESETS: Dict[str, Tuple[int, int, int]] = {
 }
 
 ALLOWED_SORT_FIELDS = {
+    "total_points",
     "priority_score",
     "technical_score",
     "fundamental_score",
@@ -65,6 +66,20 @@ def compute_priority_score(
         return None
     weighted = sum(val * w for val, w in terms) / total_w
     return round(weighted, 1)
+
+
+def compute_total_points_300(
+    tech_score: Optional[int],
+    fund_score: Optional[int],
+    event_score: Optional[int],
+) -> Optional[float]:
+    """Merged 300-point sum across Technical (100) + Fundamental (100) + Event/News (100)."""
+    if tech_score is None and fund_score is None and event_score is None:
+        return None
+    t = float(tech_score) if tech_score is not None else 0.0
+    f = float(fund_score) if fund_score is not None else 0.0
+    e = float(event_score) if event_score is not None else 0.0
+    return round(t + f + e, 1)
 
 
 def parse_multi_sort(sort_param: Optional[str]) -> List[Tuple[str, bool]]:

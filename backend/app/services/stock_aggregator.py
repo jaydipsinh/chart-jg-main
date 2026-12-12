@@ -28,6 +28,7 @@ from app.engines.price_feed import (
 from app.engines.priority_sorter import (
     apply_multi_sort,
     compute_priority_score,
+    compute_total_points_300,
     parse_multi_sort,
 )
 from app.engines.technical_engine import compute_technical_profile
@@ -125,6 +126,11 @@ def query_stocks_list(
             w_fund=w_fund,
             w_event=w_event,
         )
+        total_points = compute_total_points_300(
+            tech_score=tech.get("technical_score"),
+            fund_score=fund.get("fundamental_score"),
+            event_score=ev.get("event_score"),
+        )
 
         merged = {
             **meta,
@@ -139,6 +145,7 @@ def query_stocks_list(
             "latest_event_date": ev.get("latest_event_date"),
             "news_count": ev.get("news_count", 0),
             "priority_score": priority_score,
+            "total_points": total_points,
         }
 
         if signal and signal.upper() != "ALL":
@@ -199,6 +206,11 @@ def query_stocks_list(
                     w_fund=w_fund,
                     w_event=w_event,
                 )
+                row["total_points"] = compute_total_points_300(
+                    row.get("technical_score"),
+                    row.get("fundamental_score"),
+                    row.get("event_score"),
+                )
 
     sectors = sorted({m["sector"] for m in base_list if m.get("sector")})
     return {
@@ -245,6 +257,11 @@ def get_stock_360_detail(
         w_fund=w_fund,
         w_event=w_event,
     )
+    total_points = compute_total_points_300(
+        tech_score=technical.get("technical_score"),
+        fund_score=fundamental.get("fundamental_score"),
+        event_score=events_news.get("event_score"),
+    )
 
     candles: List[Dict[str, Any]] = []
     if df is not None and not df.empty:
@@ -263,6 +280,7 @@ def get_stock_360_detail(
     return {
         "meta": meta,
         "priority_score": priority_score,
+        "total_points": total_points,
         "preset": preset,
         "technical": technical,
         "fundamental": fundamental,

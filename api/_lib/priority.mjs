@@ -10,6 +10,7 @@ export const WEIGHT_PRESETS = {
 };
 
 const ALLOWED_FIELDS = new Set([
+  'total_points',
   'priority_score',
   'technical_score',
   'fundamental_score',
@@ -58,6 +59,14 @@ export function computePriorityScore(
   if (totalW <= 0) return null;
   const score = terms.reduce((acc, [v, w]) => acc + v * w, 0) / totalW;
   return Math.round(score * 10) / 10;
+}
+
+export function computeTotalPoints300(techScore, fundScore, eventScore) {
+  if (techScore == null && fundScore == null && eventScore == null) return null;
+  const t = techScore != null ? Number(techScore) : 0;
+  const f = fundScore != null ? Number(fundScore) : 0;
+  const e = eventScore != null ? Number(eventScore) : 0;
+  return Math.round((t + f + e) * 10) / 10;
 }
 
 export function parseMultiSort(sortParam) {

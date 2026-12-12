@@ -36,10 +36,11 @@ interface ColumnDef {
   render: (row: StockItem) => React.ReactNode;
 }
 
-const scoreChipColor = (val: number | null | undefined): 'success' | 'warning' | 'error' | 'default' => {
+const scoreChipColor = (val: number | null | undefined, max = 100): 'success' | 'warning' | 'error' | 'default' => {
   if (val == null) return 'default';
-  if (val >= 72) return 'success';
-  if (val >= 48) return 'warning';
+  const pct = (val / max) * 100;
+  if (pct >= 72) return 'success';
+  if (pct >= 48) return 'warning';
   return 'error';
 };
 
@@ -149,15 +150,31 @@ export const PriorityStockTable: React.FC<PriorityStockTableProps> = ({
       ),
     },
     {
+      id: 'total_points',
+      label: 'Total /300',
+      align: 'center',
+      sortField: 'total_points',
+      minWidth: 95,
+      render: (r) => (
+        <Chip
+          label={r.total_points != null ? `${Math.round(r.total_points)}/300` : '—'}
+          size="small"
+          color={scoreChipColor(r.total_points, 300)}
+          sx={{ fontWeight: 900, minWidth: 62 }}
+        />
+      ),
+    },
+    {
       id: 'priority_score',
-      label: 'Priority',
+      label: 'Priority /100',
       align: 'center',
       sortField: 'priority_score',
-      minWidth: 85,
+      minWidth: 92,
       render: (r) => (
         <Chip
           label={r.priority_score != null ? `${r.priority_score.toFixed(0)}` : '—'}
           size="small"
+          variant="outlined"
           color={scoreChipColor(r.priority_score)}
           sx={{ fontWeight: 900, minWidth: 44 }}
         />
@@ -189,49 +206,49 @@ export const PriorityStockTable: React.FC<PriorityStockTableProps> = ({
   const pillarScoreCols: ColumnDef[] = [
     {
       id: 'technical_score',
-      label: 'Tech Score',
+      label: 'Tech /100',
       align: 'center',
       sortField: 'technical_score',
       minWidth: 85,
       render: (r) => (
         <Chip
-          label={r.technical_score != null ? r.technical_score : '—'}
+          label={r.technical_score != null ? `${r.technical_score}` : '—'}
           size="small"
           variant="outlined"
           color={scoreChipColor(r.technical_score)}
-          sx={{ fontWeight: 800, minWidth: 40 }}
+          sx={{ fontWeight: 800, minWidth: 42 }}
         />
       ),
     },
     {
       id: 'fundamental_score',
-      label: 'Fund Score',
+      label: 'Fund /100',
       align: 'center',
       sortField: 'fundamental_score',
       minWidth: 85,
       render: (r) => (
         <Chip
-          label={r.fundamental_score != null ? r.fundamental_score : '—'}
+          label={r.fundamental_score != null ? `${r.fundamental_score}` : '—'}
           size="small"
           variant="outlined"
           color={scoreChipColor(r.fundamental_score)}
-          sx={{ fontWeight: 800, minWidth: 40 }}
+          sx={{ fontWeight: 800, minWidth: 42 }}
         />
       ),
     },
     {
       id: 'event_score',
-      label: 'Event Score',
+      label: 'Event /100',
       align: 'center',
       sortField: 'event_score',
       minWidth: 85,
       render: (r) => (
         <Chip
-          label={r.event_score != null ? r.event_score : '—'}
+          label={r.event_score != null ? `${r.event_score}` : '—'}
           size="small"
           variant="outlined"
           color={scoreChipColor(r.event_score)}
-          sx={{ fontWeight: 800, minWidth: 40 }}
+          sx={{ fontWeight: 800, minWidth: 42 }}
         />
       ),
     },
@@ -408,7 +425,34 @@ export const PriorityStockTable: React.FC<PriorityStockTableProps> = ({
   };
 
   let columns: ColumnDef[] = [...coreCols, ...pillarScoreCols];
-  if (pillar === 'technical') {
+  if (pillar === 'master_300') {
+    columns = [
+      ...coreCols,
+      ...pillarScoreCols,
+      ...fnoCols,
+      ...technicalCols,
+      ...fundamentalCols,
+      {
+        id: 'mcap_sector',
+        label: 'MCap / Sector',
+        align: 'right',
+        sortField: 'market_cap_cr',
+        minWidth: 135,
+        render: (r) => (
+          <Box>
+            <Typography fontWeight={700} fontSize={12}>
+              {r.market_cap_cr != null ? `₹${Math.round(r.market_cap_cr).toLocaleString('en-IN')} Cr` : '—'}
+            </Typography>
+            <Typography variant="caption" color="text.secondary" noWrap>
+              {r.sector}
+            </Typography>
+          </Box>
+        ),
+      },
+      ...eventCols,
+      tailCol,
+    ];
+  } else if (pillar === 'technical') {
     columns = [...coreCols, ...fnoCols, ...technicalCols, pillarScoreCols[0], tailCol];
   } else if (pillar === 'fundamental') {
     columns = [...coreCols, pillarScoreCols[1], ...fundamentalCols, pillarScoreCols[0], tailCol];

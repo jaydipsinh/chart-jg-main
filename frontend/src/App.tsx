@@ -9,6 +9,8 @@ import { useAppDispatch, useAppSelector } from './store/hooks';
 import { createAppTheme } from './theme/theme';
 
 const DashboardPage = lazy(() => import('./pages/Dashboard'));
+const Master300Page = lazy(() => import('./pages/Master300Listing'));
+const CoverAllPage = lazy(() => import('./pages/CoverAllListing'));
 const FuturesSharesPage = lazy(() => import('./pages/FuturesShares'));
 const AllSharesPage = lazy(() => import('./pages/AllShares'));
 const TechnicalPage = lazy(() => import('./pages/TechnicalScreener'));
@@ -81,6 +83,8 @@ const AppInner: React.FC = () => {
             <Suspense fallback={<Spinner />}>
               <Routes>
                 <Route path="/" element={<DashboardPage />} />
+                <Route path="/master-300" element={<Master300Page />} />
+                <Route path="/cover-all" element={<CoverAllPage />} />
                 <Route path="/futures" element={<FuturesSharesPage />} />
                 <Route path="/future-stocks" element={<Navigate to="/futures" replace />} />
                 <Route path="/all-stocks" element={<AllSharesPage />} />

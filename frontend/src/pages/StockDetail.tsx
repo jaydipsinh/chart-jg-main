@@ -11,6 +11,7 @@ import {
   Divider,
   Grid,
   IconButton,
+  LinearProgress,
   Paper,
   Stack,
   Tab,
@@ -22,6 +23,7 @@ import {
   ArrowBack,
   CandlestickChart,
   CheckCircle,
+  Dashboard as DashboardIcon,
   EventAvailable,
   OpenInNew,
   Refresh,
@@ -119,6 +121,9 @@ export default function StockDetail() {
   }
 
   const { meta, priority_score, technical: t, fundamental: f, events_news: ev, candles } = data;
+  const computedTotal300 =
+    data.total_points ??
+    ((t.technical_score ?? 0) + (f.fundamental_score ?? 0) + (ev.event_score ?? 0));
 
   return (
     <Box>
@@ -135,7 +140,7 @@ export default function StockDetail() {
       {/* Hero Summary Card */}
       <Paper sx={{ p: 2.5, mb: 2.5, borderRadius: 3 }}>
         <Grid container spacing={2} alignItems="center">
-          <Grid item xs={12} md={6}>
+          <Grid item xs={12} md={5}>
             <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap">
               <Typography variant="h4" fontWeight={900}>
                 {meta.symbol}
@@ -158,7 +163,7 @@ export default function StockDetail() {
               {meta.name}
             </Typography>
 
-            <Stack direction="row" alignItems="baseline" spacing={1.5} mt={1.5}>
+            <Stack direction="row" alignItems="baseline" spacing={1.5} mt={1.5} flexWrap="wrap">
               <Typography variant="h4" fontWeight={900}>
                 {fmt(t.current_price, 2, '₹')}
               </Typography>
@@ -174,42 +179,52 @@ export default function StockDetail() {
             </Stack>
           </Grid>
 
-          <Grid item xs={12} md={6}>
-            <Grid container spacing={1.25}>
-              <Grid item xs={6} sm={3}>
+          <Grid item xs={12} md={7}>
+            <Grid container spacing={1}>
+              <Grid item xs={6} sm={2.4 as any}>
+                <Paper variant="outlined" sx={{ p: 1.25, textAlign: 'center', borderColor: 'secondary.main', bgcolor: 'rgba(124,77,255,0.08)' }}>
+                  <Typography variant="caption" fontWeight={800} color="text.secondary">
+                    TOTAL /300
+                  </Typography>
+                  <Typography variant="h5" fontWeight={900} color="secondary.main">
+                    {Math.round(computedTotal300)}
+                  </Typography>
+                </Paper>
+              </Grid>
+              <Grid item xs={6} sm={2.4 as any}>
                 <Paper variant="outlined" sx={{ p: 1.25, textAlign: 'center', borderColor: 'primary.main' }}>
                   <Typography variant="caption" fontWeight={800} color="text.secondary">
-                    PRIORITY
+                    PRIORITY /100
                   </Typography>
                   <Typography variant="h5" fontWeight={900} color="primary.main">
                     {priority_score != null ? priority_score.toFixed(0) : '—'}
                   </Typography>
                 </Paper>
               </Grid>
-              <Grid item xs={6} sm={3}>
+              <Grid item xs={4} sm={2.4 as any}>
                 <Paper variant="outlined" sx={{ p: 1.25, textAlign: 'center' }}>
                   <Typography variant="caption" fontWeight={800} color="text.secondary">
-                    TECHNICAL
+                    TECH /100
                   </Typography>
                   <Typography variant="h5" fontWeight={900} color="success.main">
                     {t.technical_score ?? '—'}
                   </Typography>
                 </Paper>
               </Grid>
-              <Grid item xs={6} sm={3}>
+              <Grid item xs={4} sm={2.4 as any}>
                 <Paper variant="outlined" sx={{ p: 1.25, textAlign: 'center' }}>
                   <Typography variant="caption" fontWeight={800} color="text.secondary">
-                    FUNDAMENTAL
+                    FUND /100
                   </Typography>
                   <Typography variant="h5" fontWeight={900} color="info.main">
                     {f.fundamental_score ?? '—'}
                   </Typography>
                 </Paper>
               </Grid>
-              <Grid item xs={6} sm={3}>
+              <Grid item xs={4} sm={2.4 as any}>
                 <Paper variant="outlined" sx={{ p: 1.25, textAlign: 'center' }}>
                   <Typography variant="caption" fontWeight={800} color="text.secondary">
-                    EVENT/NEWS
+                    EVENT /100
                   </Typography>
                   <Typography variant="h5" fontWeight={900} color="warning.main">
                     {ev.event_score ?? '—'}
@@ -221,20 +236,132 @@ export default function StockDetail() {
         </Grid>
       </Paper>
 
-      {/* 3-Pillar Navigation Tabs */}
-      <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ mb: 2 }}>
-        <Tab icon={<CandlestickChart />} iconPosition="start" label="1. Technical & Price Chart" sx={{ fontWeight: 800 }} />
-        <Tab icon={<AccountBalance />} iconPosition="start" label="2. Fundamentals & Valuation" sx={{ fontWeight: 800 }} />
+      {/* Navigation Tabs */}
+      <Tabs value={tab} onChange={(_, v) => setTab(v)} variant="scrollable" scrollButtons="auto" sx={{ mb: 2 }}>
+        <Tab icon={<DashboardIcon />} iconPosition="start" label="All-in-One Summary (300 Pts)" sx={{ fontWeight: 800 }} />
+        <Tab icon={<CandlestickChart />} iconPosition="start" label={`Technical (${t.technical_score ?? 0}/100)`} sx={{ fontWeight: 800 }} />
+        <Tab icon={<AccountBalance />} iconPosition="start" label={`Fundamental (${f.fundamental_score ?? 0}/100)`} sx={{ fontWeight: 800 }} />
         <Tab
           icon={<EventAvailable />}
           iconPosition="start"
-          label={`3. Events & News (${ev.events_list?.length || 0})`}
+          label={`Events & News (${ev.event_score ?? 0}/100)`}
           sx={{ fontWeight: 800 }}
         />
       </Tabs>
 
-      {/* TAB 0: TECHNICAL */}
+      {/* TAB 0: ALL-IN-ONE 300-PT SUMMARY */}
       {tab === 0 && (
+        <Stack spacing={2.5}>
+          {/* 300-Point Progress Breakdown */}
+          <Paper sx={{ p: 2.5, borderRadius: 2.5 }}>
+            <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2} flexWrap="wrap" gap={1}>
+              <Box>
+                <Typography fontWeight={900} fontSize={16}>
+                  Merged 300-Point Conviction Scorecard ({Math.round(computedTotal300)} / 300)
+                </Typography>
+                <Typography variant="caption" color="text.secondary">
+                  Equal 100-point scale per pillar: Technical (100) + Fundamental (100) + Event & News (100)
+                </Typography>
+              </Box>
+              <Chip label={`${Math.round((computedTotal300 / 300) * 100)}% Overall Strength`} color="secondary" sx={{ fontWeight: 900 }} />
+            </Stack>
+            <Grid container spacing={2}>
+              {[
+                { label: 'Technical Score', val: t.technical_score ?? 0, color: 'success' as const },
+                { label: 'Fundamental Score', val: f.fundamental_score ?? 0, color: 'info' as const },
+                { label: 'Event & News Score', val: ev.event_score ?? 0, color: 'warning' as const },
+              ].map((bar) => (
+                <Grid item xs={12} md={4} key={bar.label}>
+                  <Stack direction="row" justifyContent="space-between" mb={0.5}>
+                    <Typography variant="body2" fontWeight={700}>{bar.label}</Typography>
+                    <Typography variant="body2" fontWeight={900}>{bar.val} / 100</Typography>
+                  </Stack>
+                  <LinearProgress variant="determinate" value={bar.val} color={bar.color} sx={{ height: 10, borderRadius: 5 }} />
+                </Grid>
+              ))}
+            </Grid>
+          </Paper>
+
+          {/* 3 Pillars Side-by-Side Overview Cards */}
+          <Grid container spacing={2}>
+            <Grid item xs={12} md={4}>
+              <Paper sx={{ p: 2, height: '100%', borderRadius: 2.5 }}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
+                  <Typography fontWeight={900}>Technical Summary</Typography>
+                  <Chip label={t.signal || '—'} size="small" color={t.signal?.includes('BUY') ? 'success' : t.signal === 'SELL' ? 'error' : 'default'} sx={{ fontWeight: 800 }} />
+                </Stack>
+                <Grid container spacing={1} mb={1.5}>
+                  <Grid item xs={6}><MetricTile label="RSI (14)" value={fmt(t.rsi, 1)} /></Grid>
+                  <Grid item xs={6}><MetricTile label="Volume Ratio" value={fmt(t.volume_ratio, 2, '', 'x')} /></Grid>
+                  <Grid item xs={6}><MetricTile label="Target Price" value={fmt(t.target_price, 2, '₹')} color="success.main" /></Grid>
+                  <Grid item xs={6}><MetricTile label="Stop Loss" value={fmt(t.stop_loss, 2, '₹')} color="error.main" /></Grid>
+                  {meta.fo_eligible && (
+                    <>
+                      <Grid item xs={6}><MetricTile label="Future / Basis" value={`${fmt(t.future_price, 2, '₹')} (${fmt(t.basis_pct, 2, '', '%')})`} /></Grid>
+                      <Grid item xs={6}><MetricTile label="OI Signal" value={t.oi_signal || '—'} /></Grid>
+                    </>
+                  )}
+                </Grid>
+                <Button size="small" onClick={() => setTab(1)}>Full Chart & Indicators →</Button>
+              </Paper>
+            </Grid>
+
+            <Grid item xs={12} md={4}>
+              <Paper sx={{ p: 2, height: '100%', borderRadius: 2.5 }}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
+                  <Typography fontWeight={900}>Fundamental Summary</Typography>
+                  <Chip label={f.fundamental_grade || 'N/A'} size="small" color="info" sx={{ fontWeight: 800 }} />
+                </Stack>
+                <Grid container spacing={1} mb={1.5}>
+                  <Grid item xs={6}><MetricTile label="Market Cap" value={fmt(f.market_cap_cr, 0, '₹', ' Cr')} /></Grid>
+                  <Grid item xs={6}><MetricTile label="P/E Ratio" value={fmt(f.pe_ratio, 2, '', 'x')} /></Grid>
+                  <Grid item xs={6}><MetricTile label="ROE %" value={fmt(f.roe_pct, 1, '', '%')} /></Grid>
+                  <Grid item xs={6}><MetricTile label="Debt / Equity" value={fmt(f.debt_to_equity, 2)} /></Grid>
+                  <Grid item xs={6}><MetricTile label="Sales Growth" value={fmt(f.sales_growth_pct, 1, '', '%')} /></Grid>
+                  <Grid item xs={6}><MetricTile label="Profit Growth" value={fmt(f.profit_growth_pct, 1, '', '%')} /></Grid>
+                </Grid>
+                <Button size="small" onClick={() => setTab(2)}>All Financial Ratios →</Button>
+              </Paper>
+            </Grid>
+
+            <Grid item xs={12} md={4}>
+              <Paper sx={{ p: 2, height: '100%', borderRadius: 2.5 }}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
+                  <Typography fontWeight={900}>Event & News Summary</Typography>
+                  <Chip
+                    label={ev.event_sentiment}
+                    size="small"
+                    color={ev.event_sentiment === 'POSITIVE' ? 'success' : ev.event_sentiment === 'NEGATIVE' ? 'error' : 'default'}
+                    sx={{ fontWeight: 800 }}
+                  />
+                </Stack>
+                <Typography variant="caption" fontWeight={800} color="primary.main">
+                  {ev.event_category} • {ev.latest_event_date}
+                </Typography>
+                <Typography fontWeight={700} fontSize={13.5} mt={0.5} mb={1.5}>
+                  {ev.latest_event_headline}
+                </Typography>
+                <Stack spacing={1} mb={1.5}>
+                  {(ev.events_list || []).slice(0, 2).map((art, i) => (
+                    <Paper key={i} variant="outlined" sx={{ p: 1, borderRadius: 1.5 }}>
+                      <Typography variant="caption" fontWeight={700} display="block">
+                        {art.headline}
+                      </Typography>
+                      <Typography variant="caption" color="text.disabled">
+                        {art.publisher}
+                      </Typography>
+                    </Paper>
+                  ))}
+                </Stack>
+                <Button size="small" onClick={() => setTab(3)}>All News & Catalysts ({ev.news_count}) →</Button>
+              </Paper>
+            </Grid>
+          </Grid>
+        </Stack>
+      )}
+
+      {/* TAB 1: TECHNICAL */}
+      {tab === 1 && (
         <Stack spacing={2.5}>
           {candles.length > 0 && (
             <Paper sx={{ p: 2, borderRadius: 2.5 }}>
@@ -321,8 +448,8 @@ export default function StockDetail() {
         </Stack>
       )}
 
-      {/* TAB 1: FUNDAMENTAL */}
-      {tab === 1 && (
+      {/* TAB 2: FUNDAMENTAL */}
+      {tab === 2 && (
         <Paper sx={{ p: 2.5, borderRadius: 2.5 }}>
           <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
             <Box>
@@ -374,8 +501,8 @@ export default function StockDetail() {
         </Paper>
       )}
 
-      {/* TAB 2: EVENTS & NEWS */}
-      {tab === 2 && (
+      {/* TAB 3: EVENTS & NEWS */}
+      {tab === 3 && (
         <Paper sx={{ p: 2.5, borderRadius: 2.5 }}>
           <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2} flexWrap="wrap" gap={1}>
             <Box>

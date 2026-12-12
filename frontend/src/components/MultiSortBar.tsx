@@ -16,10 +16,11 @@ import { Add, ArrowDownward, ArrowUpward, Close, Sort, AutoAwesome } from '@mui/
 import type { PriorityPreset, SortCriterion } from '../types/stock';
 
 export const SORT_FIELD_OPTIONS: { value: string; label: string }[] = [
-  { value: 'priority_score', label: 'Master Priority' },
-  { value: 'technical_score', label: 'Technical Score' },
-  { value: 'fundamental_score', label: 'Fundamental Score' },
-  { value: 'event_score', label: 'Event / News Score' },
+  { value: 'total_points', label: 'Total Points (/300)' },
+  { value: 'priority_score', label: 'Master Priority (/100)' },
+  { value: 'technical_score', label: 'Technical Score (/100)' },
+  { value: 'fundamental_score', label: 'Fundamental Score (/100)' },
+  { value: 'event_score', label: 'Event / News Score (/100)' },
   { value: 'change_pct', label: '% Change' },
   { value: 'current_price', label: 'Spot Price' },
   { value: 'rsi', label: 'RSI (14)' },
@@ -45,6 +46,14 @@ const PRESET_OPTIONS: { value: PriorityPreset; label: string; desc: string }[] =
 ];
 
 const MULTI_SORT_RECIPES: { label: string; sorts: SortCriterion[] }[] = [
+  {
+    label: 'Total 300 → Tech → Fund',
+    sorts: [
+      { field: 'total_points', dir: 'desc' },
+      { field: 'technical_score', dir: 'desc' },
+      { field: 'fundamental_score', dir: 'desc' },
+    ],
+  },
   {
     label: 'Priority → Tech → Fund',
     sorts: [

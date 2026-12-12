@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { computeTechnicalProfile } from './_lib/indicators.mjs';
-import { applyMultiSort, computePriorityScore, parseMultiSort } from './_lib/priority.mjs';
+import { applyMultiSort, computePriorityScore, computeTotalPoints300, parseMultiSort } from './_lib/priority.mjs';
 import {
   clearAllCaches,
   emptyFundamentalProfile,
@@ -146,6 +146,11 @@ async function enrichRows(metas, { enrich, preset, withRssPerStock = false, prov
       ev.event_score,
       preset,
     );
+    const totalPoints = computeTotalPoints300(
+      tech.technical_score,
+      fund.fundamental_score,
+      ev.event_score,
+    );
 
     return {
       ...meta,
@@ -158,6 +163,7 @@ async function enrichRows(metas, { enrich, preset, withRssPerStock = false, prov
       latest_event_date: ev.latest_event_date,
       news_count: ev.news_count,
       priority_score: priorityScore,
+      total_points: totalPoints,
     };
   });
 }
@@ -242,10 +248,16 @@ async function handleStockDetail(symbol, query, headers = {}) {
     eventsNews.event_score,
     preset,
   );
+  const totalPoints = computeTotalPoints300(
+    technical.technical_score,
+    fundamental.fundamental_score,
+    eventsNews.event_score,
+  );
 
   return {
     meta,
     priority_score: priorityScore,
+    total_points: totalPoints,
     preset,
     technical,
     fundamental,

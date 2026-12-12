@@ -91,13 +91,15 @@ def test_api_endpoints_futures_all_and_detail(monkeypatch):
     assert r_health.status_code == 200
     assert r_health.json()["status"] == "ok"
 
-    r_fut = client.get("/api/stocks?universe=futures&sort=priority_score:desc,technical_score:desc&limit=10")
+    r_fut = client.get("/api/stocks?universe=futures&sort=total_points:desc,technical_score:desc&limit=10")
     assert r_fut.status_code == 200
     j_fut = r_fut.json()
     assert j_fut["universe"] == "futures"
     assert len(j_fut["stocks"]) == 10
     assert j_fut["stocks"][0]["fo_eligible"] is True
     assert j_fut["stocks"][0]["priority_score"] is not None
+    assert j_fut["stocks"][0]["total_points"] is not None
+    assert j_fut["stocks"][0]["total_points"] <= 300
 
     r_all = client.get("/api/stocks?universe=all&limit=10")
     assert r_all.status_code == 200
